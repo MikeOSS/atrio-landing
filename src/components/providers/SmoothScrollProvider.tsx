@@ -71,7 +71,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       e.preventDefault();
 
       const targetOffset =
-        rawHref === "#inicio" || rawHref === "#jornada" || rawHref === "#proposito"
+        rawHref === "#inicio" ||
+        rawHref === "#jornada" ||
+        rawHref === "#proposito" ||
+        rawHref === "#download"
           ? 0
           : -72;
 

@@ -31,6 +31,8 @@ function ScrollTellingDesktop() {
   const triggerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const horizonPathRef = useRef<SVGPathElement>(null);
+  const horizonClipRef = useRef<SVGRectElement>(null);
+  const horizonTipRef = useRef<SVGGElement>(null);
   const scrubberFillRef = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
 
@@ -82,9 +84,15 @@ function ScrollTellingDesktop() {
 
       mm.add("(min-width: 1024px)", () => {
         const horizon = horizonPathRef.current;
-        if (horizon) {
-          const len = horizon.getTotalLength();
-          gsap.set(horizon, { strokeDasharray: len, strokeDashoffset: len });
+        const horizonClip = horizonClipRef.current;
+        const horizonTip = horizonTipRef.current;
+        const pathTotalLen = horizon ? horizon.getTotalLength() : 0;
+
+        if (horizonClip) {
+          horizonClip.setAttribute("width", "0");
+        }
+        if (horizonTip) {
+          horizonTip.setAttribute("opacity", "0");
         }
         if (scrubberFillRef.current) {
           gsap.set(scrubberFillRef.current, { scaleX: 0 });
@@ -133,6 +141,26 @@ function ScrollTellingDesktop() {
             onUpdate: (self) => {
               stRef.current = self;
               const p = self.progress;
+
+              // Exact left-to-right progressive golden horizon fill (0 -> 1440)
+              if (horizonClip) {
+                horizonClip.setAttribute("width", (p * 1440).toFixed(2));
+              }
+              if (horizon && horizonTip && pathTotalLen > 0) {
+                const pt = horizon.getPointAtLength(
+                  Math.max(0, Math.min(1, p)) * pathTotalLen
+                );
+                horizonTip.setAttribute(
+                  "transform",
+                  `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`
+                );
+                const tipOpacity =
+                  p > 0.006 && p < 0.995
+                    ? Math.min(1, p * 22, (1 - p) * 22)
+                    : 0;
+                horizonTip.setAttribute("opacity", tipOpacity.toFixed(3));
+              }
+
               let idx = 0;
               if (p >= 0.85) idx = 4;
               else if (p >= 0.63) idx = 3;
@@ -145,9 +173,6 @@ function ScrollTellingDesktop() {
 
         stRef.current = tl.scrollTrigger ?? null;
 
-        if (horizon) {
-          tl.to(horizon, { strokeDashoffset: 0, duration: 10, ease: "none" }, 0);
-        }
         if (scrubberFillRef.current) {
           tl.to(
             scrubberFillRef.current,
@@ -298,7 +323,7 @@ function ScrollTellingDesktop() {
           }}
         />
 
-        {/* Continuous Liturgical Gold Narrative Path Line */}
+        {/* Continuous Liturgical Gold Narrative Path Line — Fills Left -> Right */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-[55%] z-[1] -translate-y-1/2"
@@ -309,21 +334,53 @@ function ScrollTellingDesktop() {
             preserveAspectRatio="none"
             className="h-[110px] w-full overflow-visible"
           >
+            <defs>
+              <clipPath id="atrio-horizon-reveal-clip">
+                <rect
+                  ref={horizonClipRef}
+                  x="0"
+                  y="-20"
+                  width="0"
+                  height="160"
+                />
+              </clipPath>
+              <linearGradient
+                id="atrio-horizon-gold-grad"
+                x1="0"
+                y1="60"
+                x2="1440"
+                y2="60"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="#CA852C" />
+                <stop offset="50%" stopColor="#E7B769" />
+                <stop offset="100%" stopColor="#F4D392" />
+              </linearGradient>
+            </defs>
+            {/* Base subtle un-filled track */}
             <path
               d="M 0 60 C 260 18, 480 102, 720 60 C 960 18, 1180 102, 1440 60"
               stroke={
-                isVespers ? "rgba(255,252,246,0.14)" : "rgba(18,47,51,0.1)"
+                isVespers ? "rgba(255,252,246,0.14)" : "rgba(18,47,51,0.11)"
               }
-              strokeWidth="1.2"
+              strokeWidth="1.25"
               vectorEffect="non-scaling-stroke"
             />
+            {/* Progressively filled Liturgical Gold wave (0 -> 1440 left to right) */}
             <path
               ref={horizonPathRef}
               d="M 0 60 C 260 18, 480 102, 720 60 C 960 18, 1180 102, 1440 60"
-              stroke="#E7B769"
-              strokeWidth="1.9"
+              stroke="url(#atrio-horizon-gold-grad)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
+              clipPath="url(#atrio-horizon-reveal-clip)"
             />
+            {/* Subtle luminous leading spark at the exact front tip */}
+            <g ref={horizonTipRef} opacity="0">
+              <circle r="8" fill="#E7B769" fillOpacity="0.28" />
+              <circle r="3.4" fill="#F4D392" />
+            </g>
           </svg>
         </div>
 
@@ -736,10 +793,10 @@ function ScrollTellingDesktop() {
                     Explorar todas as telas do aplicativo
                   </a>
                   <a
-                    href="#proposito"
+                    href="#download"
                     className="inline-flex h-11 items-center rounded-full border border-ivory/25 px-5 text-[13.5px] font-semibold text-ivory/90 transition-colors hover:border-gold hover:text-gold"
                   >
-                    Estágio do piloto
+                    Download do aplicativo
                   </a>
                 </div>
               </div>

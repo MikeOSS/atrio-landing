@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUp, Compass, KeyRound } from "lucide-react";
+import { ArrowUp, Download, Smartphone } from "lucide-react";
 import { ensureGsapRegistered, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import {
   AtrioParticleCanvas,
@@ -47,6 +47,81 @@ function easeInOutCubic(t: number): number {
   return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
 }
 
+function DownloadActions({ centered = false }: { centered?: boolean }) {
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const handleStoreClick = (store: "App Store" | "Google Play") => {
+    const url =
+      store === "App Store"
+        ? ATRIO_BRAND.storeLinks.appStore
+        : ATRIO_BRAND.storeLinks.googlePlay;
+    if (url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setNotice(`Em breve disponível na ${store}.`);
+    window.setTimeout(() => {
+      setNotice((cur) => (cur?.includes(store) ? null : cur));
+    }, 3200);
+  };
+
+  return (
+    <div
+      className={`mt-7 flex flex-col gap-3.5 ${
+        centered ? "items-center" : "items-start"
+      }`}
+    >
+      {/* Primary Download CTA Button */}
+      <button
+        type="button"
+        onClick={() => handleStoreClick("App Store")}
+        className="group inline-flex h-[56px] w-full max-w-[320px] items-center justify-center gap-3 rounded-full bg-mint px-7 text-[15.5px] font-bold text-ink shadow-[0_18px_40px_-12px_rgba(140,232,198,0.45)] transition-all duration-250 hover:bg-ivory active:scale-[0.98]"
+      >
+        <Download
+          className="h-4.5 w-4.5 transition-transform duration-200 group-hover:translate-y-0.5"
+          aria-hidden="true"
+        />
+        <span>Fazer download do {ATRIO_BRAND.name}</span>
+      </button>
+
+      {/* Direct Store Buttons ready for future Apple App Store & Google Play URLs */}
+      <div
+        className={`flex w-full max-w-[320px] items-center gap-2.5 ${
+          centered ? "justify-center" : "justify-start"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => handleStoreClick("App Store")}
+          className="inline-flex h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-ivory/20 bg-night-surface/75 px-4 text-[13px] font-semibold text-ivory backdrop-blur-md transition-colors hover:border-gold/60 hover:bg-night-elevated"
+        >
+          <Smartphone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+          <span>App Store</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleStoreClick("Google Play")}
+          className="inline-flex h-[44px] flex-1 items-center justify-center gap-2 rounded-full border border-ivory/20 bg-night-surface/75 px-4 text-[13px] font-semibold text-ivory backdrop-blur-md transition-colors hover:border-gold/60 hover:bg-night-elevated"
+        >
+          <Smartphone className="h-3.5 w-3.5 text-mint" aria-hidden="true" />
+          <span>Google Play</span>
+        </button>
+      </div>
+
+      {notice && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="text-[12.5px] font-medium text-gold"
+        >
+          {notice}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /**
  * Cinematographic Brand Finale & Footer for Átrio (modeled on LeadCare CRM's
  * 7-stage scroll-scrubbed particle materialization and single persistent symbol docking,
@@ -64,7 +139,6 @@ export function ClosingFinaleSection() {
   const footerNavLayerRef = useRef<HTMLDivElement>(null);
   const bottomGlowRef = useRef<HTMLDivElement>(null);
 
-  // Mobile particle stage refs
   const mobileParticleSlotRef = useRef<HTMLDivElement>(null);
   const mobileLayoutRef = useRef<SymbolAnchorLayout>({
     cx: 180,
@@ -73,7 +147,6 @@ export function ClosingFinaleSection() {
   });
   const mobileMaterializeRef = useRef<number>(0);
 
-  // Desktop high-frequency mutable refs (zero React re-renders per frame)
   const desktopLayoutRef = useRef<SymbolAnchorLayout>({
     cx: 410,
     cy: 420,
@@ -92,7 +165,6 @@ export function ClosingFinaleSection() {
     return () => mq.removeEventListener?.("change", onChange);
   }, []);
 
-  // Measure mobile particle canvas center & size
   useEffect(() => {
     const slot = mobileParticleSlotRef.current;
     if (!slot) return;
@@ -111,7 +183,6 @@ export function ClosingFinaleSection() {
     return () => ro.disconnect();
   }, []);
 
-  // Master Desktop 7-Stage Scroll-Scrubbed Particle -> Solid Logo 05 Docking Loop
   useGSAP(
     () => {
       const runway = desktopRunwayRef.current;
@@ -190,11 +261,9 @@ export function ClosingFinaleSection() {
         const p = clamp01(smoothedProgress);
         const tSec = now * 0.001;
 
-        // 1. Particle materialization factor (0 -> 1 between p=0.14 and p=0.46)
         const matT = clamp01((p - 0.14) / 0.32);
         desktopMaterializeRef.current = matT;
 
-        // 2. Right Pre-Launch Info Layer fades gently upward as logo solidifies
         if (infoEl) {
           const infoFade = 1 - easeOutCubic((p - 0.14) / 0.2);
           infoEl.style.opacity = infoFade.toFixed(3);
@@ -202,10 +271,8 @@ export function ClosingFinaleSection() {
           infoEl.style.pointerEvents = infoFade > 0.35 ? "auto" : "none";
         }
 
-        // 3. Solid Official Persistent Logo 05 Opacity (cross-materializes 1:1 with particles)
         const solidAlpha = easeOutCubic((p - 0.18) / 0.26);
 
-        // 4. Spatial Trajectory of the SINGLE Persistent Logo 05
         const floatCenterT = easeInOutCubic((p - 0.34) / 0.22);
         const floatCx = lerp(startRect.cx, stageW * 0.46, floatCenterT);
         const floatCy = lerp(startRect.cy, stageH * 0.42, floatCenterT);
@@ -220,7 +287,6 @@ export function ClosingFinaleSection() {
         const curCy = lerp(floatCy, endRect.cy, dockT);
         const curSize = lerp(floatSize, endRect.size, dockT);
 
-        // 5. Weightless 3D Floating Motion (strongest during Stage 4, damps cleanly to 0 on dock)
         const floatEnvelope =
           easeOutCubic((p - 0.26) / 0.18) *
           (1 - easeOutCubic((p - 0.62) / 0.22));
@@ -247,7 +313,6 @@ export function ClosingFinaleSection() {
           shadowEl.style.transform = `translate3d(${(curCx - shadowW * 0.5).toFixed(1)}px, ${(curCy + curSize * 0.53).toFixed(1)}px, 0)`;
         }
 
-        // 6. Monumental `Átrio` Wordmark Reveal synchronized with Logo 05 Arrival
         if (wordmarkEl) {
           const revealT = easeOutCubic((p - 0.75) / 0.18);
           const clipRight = ((1 - revealT) * 100).toFixed(2);
@@ -256,14 +321,12 @@ export function ClosingFinaleSection() {
           wordmarkEl.style.transform = `translate3d(${((1 - revealT) * 24).toFixed(1)}px, 0, 0)`;
         }
 
-        // 7. Liturgical Gold Bottom Horizon Illumination
         if (glowEl) {
           const glowT = easeOutCubic((p - 0.56) / 0.38);
           glowEl.style.opacity = (0.34 + glowT * 0.66).toFixed(3);
           glowEl.style.transform = `translate3d(0, ${((1 - glowT) * 32).toFixed(1)}px, 0)`;
         }
 
-        // 8. Footer Navigation & Legal strictly BELOW Monumental Brand
         if (navEl) {
           const navT = easeOutCubic((p - 0.84) / 0.14);
           navEl.style.opacity = navT.toFixed(3);
@@ -285,11 +348,12 @@ export function ClosingFinaleSection() {
 
   return (
     <section
-      id="proposito"
+      id="download"
       data-header-dark
       className="relative w-full bg-night text-ivory"
     >
-      {/* Subtle liturgical gold transition hairline */}
+      <div id="proposito" className="pointer-events-none absolute top-0" aria-hidden="true" />
+
       <div
         aria-hidden="true"
         className="pointer-events-none h-px w-full bg-gradient-to-r from-transparent via-gold/40 to-transparent"
@@ -307,7 +371,6 @@ export function ClosingFinaleSection() {
             ref={stickyStageRef}
             className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-night"
           >
-            {/* Subtle atmospheric cloister arches photo echoing Hero's golden light */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <Image
                 src="/images/sacred-arch-finale.jpg"
@@ -327,7 +390,6 @@ export function ClosingFinaleSection() {
               />
             </div>
 
-            {/* Warm Liturgical Gold & Pine Bottom Ambient Horizon Glow */}
             <div
               ref={bottomGlowRef}
               aria-hidden="true"
@@ -346,7 +408,7 @@ export function ClosingFinaleSection() {
               />
             </div>
 
-            {/* LAYER 2: Stage 1 Editorial Split (Left Particle Origin + Right Pre-Launch Info) */}
+            {/* LAYER 2: Stage 1 Split (Left Particle Origin + Right Download CTA) */}
             <div className="pointer-events-none relative z-20 mx-auto flex h-full max-w-[1340px] items-center px-8 pt-[72px]">
               <div className="grid w-full grid-cols-12 items-center gap-10">
                 <div className="relative col-span-6 flex h-[500px] flex-col items-center justify-center">
@@ -359,66 +421,27 @@ export function ClosingFinaleSection() {
 
                 <div
                   ref={infoLayerRef}
-                  className="pointer-events-auto col-span-6 max-w-[560px] justify-self-end will-change-transform"
+                  className="pointer-events-auto col-span-6 max-w-[540px] justify-self-end will-change-transform"
                 >
                   <p className="type-eyebrow text-gold">
                     CAPÍTULO FINAL · {ATRIO_BRAND.name.toUpperCase()}
                   </p>
-                  <h2 className="font-editorial mt-3 text-[clamp(2rem,3vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.022em] text-ivory">
+                  <h2 className="font-editorial mt-3 text-[clamp(2.1rem,3.1vw,2.95rem)] font-semibold leading-[1.08] tracking-[-0.022em] text-ivory">
                     Onde dois caminhos se reconhecem na{" "}
                     <span className="italic text-gold">mesma direção.</span>
                   </h2>
-                  <p className="mt-3.5 text-[15px] leading-[1.64] text-secondary-dark">
-                    O {ATRIO_BRAND.name} está sendo preparado com
-                    responsabilidade técnica, cuidado pastoral e respeito
-                    integral à privacidade antes de abrir suas portas ao
-                    público.
+                  <p className="mt-3.5 text-[15.5px] leading-[1.64] text-secondary-dark">
+                    {ATRIO_BRAND.slogan} Leve o {ATRIO_BRAND.name} no seu
+                    bolso para viver encontros autênticos, amizades e comunidade
+                    na mesma fé.
                   </p>
 
-                  {/* Transparent Pre-Launch Restraint Card */}
-                  <div className="mt-6 rounded-[24px] border border-gold/30 bg-night-surface/82 p-6 backdrop-blur-md">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/12 px-3 py-1 text-[10.5px] font-bold tracking-[0.08em] text-gold uppercase">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-gold"
-                          aria-hidden="true"
-                        />
-                        <span>Em preparação · Sem lançamento público</span>
-                      </span>
-                      <span className="text-[11.5px] text-secondary-dark">
-                        Piloto 18+ · {ATRIO_BRAND.pilotRegion}
-                      </span>
-                    </div>
-
-                    <p className="mt-3.5 text-[13.5px] leading-[1.62] text-ivory/84">
-                      O aplicativo ainda não está disponível na App Store nem no
-                      Google Play. A lista de espera permanece desativada até a
-                      aprovação formal da infraestrutura e da revisão jurídica
-                      LGPD — nenhum dado pessoal é coletado nesta página.
-                    </p>
-
-                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-ivory/10 pt-4">
-                      <span className="inline-flex items-center gap-2 text-[12px] text-secondary-dark">
-                        <KeyRound
-                          className="h-3.5 w-3.5 text-mint"
-                          aria-hidden="true"
-                        />
-                        <span>Zero coleta · Dados demonstrativos sintéticos</span>
-                      </span>
-                      <a
-                        href="#aplicativo"
-                        className="inline-flex h-9.5 shrink-0 items-center gap-1.5 rounded-full bg-mint px-4.5 text-[12.5px] font-bold text-ink transition-colors hover:bg-ivory"
-                      >
-                        <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Rever telas</span>
-                      </a>
-                    </div>
-                  </div>
+                  <DownloadActions />
                 </div>
               </div>
             </div>
 
-            {/* LAYER 3: Warm Golden Elliptical Shadow under Floating Logo 05 */}
+            {/* LAYER 3: Warm Golden Shadow under Floating Logo 05 */}
             <div
               ref={floatingShadowRef}
               aria-hidden="true"
@@ -429,7 +452,7 @@ export function ClosingFinaleSection() {
               }}
             />
 
-            {/* LAYER 4: THE SINGLE PERSISTENT OFFICIAL LOGO 05 (Pombas em Aliança) */}
+            {/* LAYER 4: THE SINGLE PERSISTENT OFFICIAL LOGO 05 */}
             <div
               ref={persistentSymbolRef}
               data-persistent-symbol="true"
@@ -457,14 +480,12 @@ export function ClosingFinaleSection() {
               <div className="mx-auto flex w-full max-w-[1340px] flex-col">
                 <div className="flex w-full items-center justify-center pb-10 xl:pb-12">
                   <div className="inline-flex flex-nowrap items-center justify-center gap-[clamp(1.2rem,2.4vw,2.4rem)] whitespace-nowrap">
-                    {/* Exact Docking Slot where Persistent Logo 05 lands */}
                     <div
                       ref={monumentalIconSlotRef}
                       className="h-[clamp(6.8rem,12vw,11rem)] w-[clamp(6.8rem,12vw,11rem)] shrink-0"
                       aria-hidden="true"
                     />
 
-                    {/* Monumental Lora Serif Wordmark */}
                     <div
                       ref={wordmarkWrapRef}
                       className="flex flex-col items-start opacity-0 will-change-transform"
@@ -486,7 +507,6 @@ export function ClosingFinaleSection() {
                   </div>
                 </div>
 
-                {/* Footer Navigation Columns Strictly Below Monumental Signature */}
                 <div
                   ref={footerNavLayerRef}
                   className="pointer-events-none border-t border-ivory/12 pt-7 opacity-0 will-change-transform"
@@ -497,8 +517,7 @@ export function ClosingFinaleSection() {
                         {ATRIO_BRAND.heroHeadline}
                       </p>
                       <p className="mt-2 max-w-[38ch] text-[13px] leading-[1.6] text-secondary-dark">
-                        {ATRIO_BRAND.shortDescription} Em preparação para
-                        adultos em {ATRIO_BRAND.pilotRegion}.
+                        {ATRIO_BRAND.shortDescription}
                       </p>
                     </div>
 
@@ -543,7 +562,7 @@ export function ClosingFinaleSection() {
                       direitos reservados.
                     </p>
                     <p className="tracking-[0.04em] uppercase">
-                      Pré-lançamento · Dados sintéticos · Sem coleta de dados
+                      {ATRIO_BRAND.name} · Dados demonstrativos sintéticos
                     </p>
                   </div>
                 </div>
@@ -561,7 +580,6 @@ export function ClosingFinaleSection() {
           reducedMotion ? "block" : "lg:hidden"
         }`}
       >
-        {/* Subtle cloister arches backdrop */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <Image
             src="/images/sacred-arch-finale.jpg"
@@ -581,7 +599,6 @@ export function ClosingFinaleSection() {
           />
         </div>
 
-        {/* Bottom Liturgical Gold Ambient Glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[440px]"
@@ -592,7 +609,6 @@ export function ClosingFinaleSection() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1240px] px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
-          {/* Interactive Touch-Reactive Particle Logo 05 Stage */}
           <div
             ref={mobileParticleSlotRef}
             className="relative mx-auto h-[230px] w-full max-w-[380px] sm:h-[290px]"
@@ -624,42 +640,13 @@ export function ClosingFinaleSection() {
               <span className="italic text-gold">mesma direção.</span>
             </h2>
             <p className="mt-3 text-[14.5px] leading-[1.64] text-secondary-dark">
-              O {ATRIO_BRAND.name} está sendo preparado com responsabilidade
-              técnica, cuidado pastoral e respeito integral à privacidade antes
-              de abrir suas portas ao público.
+              {ATRIO_BRAND.slogan} Leve o {ATRIO_BRAND.name} no seu bolso para
+              viver encontros autênticos, amizades e comunidade na mesma fé.
             </p>
 
-            {/* Transparent Pre-Launch Notice Card */}
-            <div className="mt-6 rounded-[22px] border border-gold/30 bg-night-surface/84 p-5 text-left backdrop-blur-md">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/12 px-3 py-1 text-[10px] font-bold tracking-[0.07em] text-gold uppercase">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-gold"
-                  aria-hidden="true"
-                />
-                <span>Em preparação · Sem lançamento público</span>
-              </span>
-              <p className="mt-3 text-[13.5px] leading-[1.6] text-ivory/84">
-                Ainda não disponível na App Store nem no Google Play. Lista de
-                espera desativada até a aprovação formal da infraestrutura e
-                revisão jurídica LGPD — nenhum dado pessoal é coletado aqui.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-ivory/10 pt-3.5">
-                <span className="inline-flex items-center gap-1.5 text-[11.5px] text-secondary-dark">
-                  <KeyRound className="h-3.5 w-3.5 text-mint" aria-hidden="true" />
-                  <span>Zero coleta · Dados sintéticos</span>
-                </span>
-                <a
-                  href="#aplicativo"
-                  className="inline-flex h-9.5 items-center gap-1.5 rounded-full bg-mint px-4 text-[12.5px] font-bold text-ink"
-                >
-                  <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Rever telas</span>
-                </a>
-              </div>
-            </div>
+            <DownloadActions centered />
           </div>
 
-          {/* Monumental Complete Brand Signature (Logo 05 + Átrio) */}
           <footer className="mt-14 pt-6">
             <div className="flex items-center justify-center gap-4 pb-8">
               <img

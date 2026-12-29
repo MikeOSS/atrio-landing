@@ -638,19 +638,11 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Layer 5: Quiet Bottom Rail — Pre-Launch Context & Scroll Thread */}
+        {/* Layer 5: Quiet Bottom Rail — Scroll Thread */}
         <div
           data-dh-footer
-          className="relative z-20 mx-auto flex w-full max-w-[1340px] items-end justify-between px-8 pb-7"
+          className="relative z-20 mx-auto flex w-full max-w-[1340px] items-end justify-end px-8 pb-7"
         >
-          <div className="flex items-center gap-3 text-[12.5px] text-ivory/78">
-            <span
-              className="h-2 w-2 rounded-full bg-gold"
-              aria-hidden="true"
-            />
-            <span>{ATRIO_BRAND.pilotBadge}</span>
-          </div>
-
           <a
             href="#jornada"
             aria-label="Rolar para o primeiro capítulo"
@@ -791,10 +783,6 @@ export function HeroSection() {
             <span>Ver o aplicativo por dentro</span>
             <ArrowDown className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
           </a>
-
-          <p className="mt-2.5 text-[10.5px] tracking-[0.03em] text-ivory/65 min-[360px]:text-[11px]">
-            {ATRIO_BRAND.pilotBadgeCompact}
-          </p>
         </div>
       </div>
     </section>

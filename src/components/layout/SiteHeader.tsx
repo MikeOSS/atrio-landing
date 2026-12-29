@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import { AtrioLogo } from "@/components/brand/AtrioBrand";
 import { ATRIO_BRAND } from "@/config/brand";
 
@@ -143,18 +143,18 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2.5">
           <a
-            href="#proposito"
-            className={`group hidden h-9.5 items-center gap-1.5 rounded-full border px-4 text-[13px] font-semibold transition-all duration-250 sm:inline-flex ${
+            href="#download"
+            className={`group hidden h-9.5 items-center gap-2 rounded-full border px-4.5 text-[13px] font-bold transition-all duration-250 sm:inline-flex ${
               isDarkZone
-                ? "border-gold/50 bg-night/45 text-ivory backdrop-blur-md hover:border-gold hover:bg-gold/18"
+                ? "border-mint/55 bg-mint text-ink shadow-[0_8px_22px_-8px_rgba(140,232,198,0.45)] hover:bg-ivory"
                 : "border-pine bg-pine text-white hover:bg-pine-hover"
             }`}
           >
-            <span>Sobre o piloto</span>
-            <ArrowDownRight
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+            <Download
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
               aria-hidden="true"
             />
+            <span>Download</span>
           </a>
 
           <button
@@ -231,7 +231,7 @@ export function SiteHeader() {
               }`}
             >
               <a
-                href="#proposito"
+                href="#download"
                 onClick={() => setMobileOpen(false)}
                 className={`flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-bold transition-colors ${
                   isDarkZone
@@ -239,8 +239,8 @@ export function SiteHeader() {
                     : "bg-pine text-white hover:bg-pine-hover"
                 }`}
               >
-                <span>Conhecer o momento do piloto</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download do aplicativo</span>
               </a>
             </div>
           </div>

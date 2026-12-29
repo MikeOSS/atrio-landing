@@ -10,6 +10,10 @@ export const ATRIO_BRAND = {
   pilotRegion: "Campinas e região",
   pilotBadge: "Piloto adulto (18+) em preparação · Campinas e região",
   pilotBadgeCompact: "Piloto adulto (18+) · Campinas e região",
+  storeLinks: {
+    appStore: null as string | null,
+    googlePlay: null as string | null,
+  },
   domain: "https://atrio.app",
   assets: {
     /** Official Logo 05 — Pombas em Aliança (original medallion from docs/branding/moodboard/assets/logo_5_coram.webp) */
