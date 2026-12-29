@@ -11,13 +11,13 @@ import {
   Eye,
   Heart,
   HeartHandshake,
+  KeyRound,
   Lightbulb,
   Lock,
   MapPin,
   MessageCircle,
   PauseCircle,
   Search,
-  ShieldCheck,
   Sparkles,
   Star,
   User,
@@ -30,13 +30,13 @@ import {
   SYNTHETIC_PRAYERS,
   SYNTHETIC_PROFILES,
   type AppFeatureId,
-} from "@/data/vocare-content";
+} from "@/data/atrio-content";
 
 /* ========================================================================== */
-/* HIGH-FIDELITY VOCARE SMARTPHONE HARDWARE SHELL                             */
+/* HIGH-FIDELITY ÁTRIO SMARTPHONE HARDWARE SHELL                              */
 /* ========================================================================== */
 
-interface VocarePhoneFrameProps {
+interface AtrioPhoneFrameProps {
   activeTab: AppFeatureId;
   onSelectTab?: (tab: AppFeatureId) => void;
   children: React.ReactNode;
@@ -56,28 +56,28 @@ const PHONE_TABS: {
   { id: "perfil", label: "Perfil", icon: User },
 ];
 
-export function VocarePhoneFrame({
+export function AtrioPhoneFrame({
   activeTab,
   onSelectTab,
   children,
   className = "",
   compact = false,
-}: VocarePhoneFrameProps) {
+}: AtrioPhoneFrameProps) {
   return (
     <div
-      className={`shadow-device relative mx-auto flex flex-col rounded-[42px] border border-gold/25 bg-gradient-to-b from-[#233831] via-[#132620] to-[#0B1914] p-[8px] ${
-        compact ? "h-[496px] w-full max-w-[258px]" : "h-[600px] w-[304px] sm:h-[620px] sm:w-[314px]"
+      className={`shadow-device relative mx-auto flex flex-col rounded-[42px] border border-gold/30 bg-gradient-to-b from-[#1D3E48] via-[#0F2833] to-[#08171F] p-[8px] ${
+        compact
+          ? "h-[496px] w-full max-w-[258px]"
+          : "h-[600px] w-[304px] sm:h-[620px] sm:w-[314px]"
       } ${className}`}
     >
-      {/* Subtle metallic gold highlight rim */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-[2px] rounded-[40px] border border-ivory/10"
       />
 
-      {/* Inner OLED Display — matches Flutter Tokens.ivory (#FCF9F2) */}
-      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] bg-[#FCF9F2] text-[#122F33]">
-        {/* Realistic iOS Status Bar + Dynamic Island */}
+      {/* Inner OLED Display — canonical Flutter Tokens.ivory (#FFFCF6) */}
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[34px] bg-[#FFFCF6] text-[#122F33]">
         <div className="flex shrink-0 items-center justify-between bg-[#F7F5EB] px-5 pb-1.5 pt-2.5 text-[10.5px] font-semibold text-[#122F33] tabular-nums">
           <span>9:41</span>
           <span
@@ -92,13 +92,11 @@ export function VocarePhoneFrame({
           </span>
         </div>
 
-        {/* Active App Screen Content */}
         <div className="relative min-h-0 flex-1 overflow-hidden">
           {children}
         </div>
 
-        {/* Authentic 5-Destination Flutter AppNavigationShell */}
-        <div className="flex shrink-0 items-center justify-between border-t border-[#D9E3DA] bg-[#FCF9F2]/96 px-2 pb-2.5 pt-1.5 backdrop-blur-sm">
+        <div className="flex shrink-0 items-center justify-between border-t border-[#D9E3DA] bg-[#FFFCF6]/96 px-2 pb-2.5 pt-1.5 backdrop-blur-sm">
           {PHONE_TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = tab.id === activeTab;
@@ -127,7 +125,7 @@ export function VocarePhoneFrame({
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span
-                  className={`text-[9px] font-semibold tracking-[-0.01em] ${
+                  className={`text-[9px] font-bold tracking-[-0.01em] ${
                     isActive ? "text-[#096451]" : "text-[#4D6268]"
                   }`}
                 >
@@ -138,8 +136,7 @@ export function VocarePhoneFrame({
           })}
         </div>
 
-        {/* Home indicator bar */}
-        <div className="flex justify-center bg-[#FCF9F2] pb-1.5">
+        <div className="flex justify-center bg-[#FFFCF6] pb-1.5">
           <span
             aria-hidden="true"
             className="h-[3.5px] w-24 rounded-full bg-[#122F33]/20"
@@ -151,7 +148,7 @@ export function VocarePhoneFrame({
 }
 
 /* ========================================================================== */
-/* SCREEN 1: DESCOBRIR (Faithful to apps/mobile/lib/features/discovery/)      */
+/* SCREEN 1: DESCOBRIR                                                        */
 /* ========================================================================== */
 
 export function DiscoverPhoneScreen({
@@ -178,26 +175,24 @@ export function DiscoverPhoneScreen({
   };
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FCF9F2] px-3 pt-2 pb-2">
-      {/* Top AppBar */}
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FFFCF6] px-3 pb-2 pt-2">
       <div className="flex items-center justify-between px-1 pb-2">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.06em] text-[#096451] uppercase">
+          <p className="text-[10px] font-bold tracking-[0.06em] text-[#096451] uppercase">
             Descobrir
           </p>
-          <p className="text-[15px] font-bold leading-tight text-[#122F33]">
+          <p className="text-[15px] font-extrabold leading-tight text-[#122F33]">
             Namoro
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-[#D9E3DA] bg-white px-2.5 py-1 text-[10px] font-semibold text-[#122F33]">
+        <span className="inline-flex items-center gap-1 rounded-full border border-[#D9E3DA] bg-white px-2.5 py-1 text-[10px] font-bold text-[#122F33]">
           <MapPin className="h-3 w-3 text-[#096451]" aria-hidden="true" />
           <span>Campinas</span>
         </span>
       </div>
 
-      {/* PersonCard faithful to card.dart */}
-      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[22px] border border-[#D9E3DA] bg-white shadow-[0_10px_24px_-12px_rgba(18,47,51,0.18)]">
-        <div className="relative h-[53%] w-full shrink-0 overflow-hidden bg-[#193D32]">
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[22px] border border-[#D9E3DA] bg-white">
+        <div className="relative h-[53%] w-full shrink-0 overflow-hidden bg-[#073D36]">
           <Image
             src={profile.photo}
             alt={`Foto ilustrativa do perfil sintético de ${profile.name}`}
@@ -205,22 +200,22 @@ export function DiscoverPhoneScreen({
             sizes="300px"
             className="object-cover object-[50%_24%] transition-opacity duration-300"
           />
-          {/* Photo progress indicator bars */}
           <div className="absolute inset-x-3 top-2.5 flex gap-1">
             <span className="h-1 flex-1 rounded-full bg-[#E7B769]" />
             <span className="h-1 flex-1 rounded-full bg-white/55" />
             <span className="h-1 flex-1 rounded-full bg-white/55" />
           </div>
-          {/* Explainable Affinity badge from card.dart */}
           <div className="absolute bottom-2 left-2.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#122F33]/90 px-2.5 py-0.5 text-[9.5px] font-semibold text-[#FCF9F2] backdrop-blur-sm">
-              <Sparkles className="h-2.5 w-2.5 text-[#E7B769]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#122F33]/92 px-2.5 py-0.5 text-[9.5px] font-semibold text-[#FFFCF6] backdrop-blur-sm">
+              <Sparkles
+                className="h-2.5 w-2.5 text-[#E7B769]"
+                aria-hidden="true"
+              />
               <span>{profile.reason}</span>
             </span>
           </div>
         </div>
 
-        {/* Profile Info */}
         <div className="flex flex-1 flex-col justify-between p-3">
           <div>
             <div className="flex items-center gap-1.5">
@@ -246,7 +241,7 @@ export function DiscoverPhoneScreen({
             {profile.hobbies.slice(0, 4).map((hobby) => (
               <span
                 key={hobby}
-                className="rounded-full border border-[#D9E3DA] bg-[#F0F3EC] px-2 py-0.5 text-[9.5px] font-semibold text-[#122F33]"
+                className="rounded-full border border-[#D9E3DA] bg-[#F0F3EC] px-2 py-0.5 text-[9.5px] font-bold text-[#122F33]"
               >
                 {hobby}
               </span>
@@ -254,15 +249,13 @@ export function DiscoverPhoneScreen({
           </div>
         </div>
 
-        {/* Subtle interactive feedback toast */}
         {toast && (
-          <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 rounded-xl bg-[#122F33] px-3 py-1.5 text-center text-[10.5px] font-medium text-[#FCF9F2] shadow-lg">
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 rounded-xl bg-[#122F33] px-3 py-1.5 text-center text-[10.5px] font-semibold text-[#FFFCF6] shadow-lg">
             {toast}
           </div>
         )}
       </div>
 
-      {/* 4 Authentic Action Buttons from browse.dart */}
       <div className="mt-2.5 flex items-center justify-center gap-2.5">
         <button
           type="button"
@@ -284,7 +277,7 @@ export function DiscoverPhoneScreen({
           type="button"
           onClick={() => triggerFeedback("Curtida ilustrativa enviada", true)}
           aria-label="Curtir perfil de exemplo"
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#096451] text-white shadow-[0_8px_18px_-6px_rgba(9,100,81,0.55)] transition-transform hover:bg-[#074F40] active:scale-95"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#096451] text-white shadow-[0_8px_18px_-6px_rgba(9,100,81,0.55)] transition-transform hover:bg-[#075343] active:scale-95"
         >
           <Heart className="h-4.5 w-4.5" aria-hidden="true" />
         </button>
@@ -319,7 +312,7 @@ export function DiscoverPhoneScreen({
 }
 
 /* ========================================================================== */
-/* SCREEN 2: MATCHES (Faithful to apps/mobile/lib/features/matches/)          */
+/* SCREEN 2: MATCHES                                                          */
 /* ========================================================================== */
 
 export function MatchesPhoneScreen() {
@@ -327,17 +320,16 @@ export function MatchesPhoneScreen() {
   const [promptIdx, setPromptIdx] = useState(0);
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FCF9F2] px-3.5 pt-2.5 pb-2">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FFFCF6] px-3.5 pb-2 pt-2.5">
       <div className="flex items-center justify-between">
         <h4 className="text-[17px] font-extrabold tracking-tight text-[#122F33]">
           Matches
         </h4>
-        <span className="rounded-full bg-[#D9EFE9] px-2 py-0.5 text-[9.5px] font-bold text-[#096451]">
+        <span className="rounded-full bg-[#CC6447]/15 px-2.5 py-0.5 text-[9.5px] font-bold text-[#9E3E26]">
           Interesse mútuo
         </span>
       </div>
 
-      {/* Mode Filter Pills from matches_screen.dart */}
       <div className="mt-2 flex gap-1.5">
         {(
           [
@@ -361,7 +353,6 @@ export function MatchesPhoneScreen() {
         ))}
       </div>
 
-      {/* Fresh Matches Horizontal Rail */}
       <p className="mt-3 text-[10px] font-bold tracking-[0.04em] text-[#4D6268] uppercase">
         Conexões novas
       </p>
@@ -383,7 +374,7 @@ export function MatchesPhoneScreen() {
           .filter((item) => item.show)
           .map((person) => (
             <div key={person.name} className="flex flex-col items-center">
-              <div className="relative h-14 w-14 overflow-hidden rounded-full ring-2 ring-[#E7B769] ring-offset-2 ring-offset-[#FCF9F2]">
+              <div className="relative h-14 w-14 overflow-hidden rounded-full ring-2 ring-[#E7B769] ring-offset-2 ring-offset-[#FFFCF6]">
                 <Image
                   src={person.photo}
                   alt={`Foto ilustrativa de ${person.name}`}
@@ -402,8 +393,7 @@ export function MatchesPhoneScreen() {
           ))}
       </div>
 
-      {/* Real Opening Prompt Card from matches_screen.dart */}
-      <div className="mt-3 rounded-[18px] border border-[#E7B769]/45 bg-[#FFFDF8] p-3">
+      <div className="mt-3 rounded-[18px] border border-[#E7B769]/45 bg-white p-3">
         <div className="flex items-center justify-between">
           <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-[#825600]">
             <Lightbulb className="h-3.5 w-3.5" aria-hidden="true" />
@@ -419,12 +409,11 @@ export function MatchesPhoneScreen() {
             Outra ideia
           </button>
         </div>
-        <p className="font-app-serif mt-1.5 text-[12px] leading-[1.45] text-[#122F33]">
+        <p className="font-editorial mt-1.5 text-[12px] leading-[1.45] text-[#122F33]">
           “{REAL_OPENING_PROMPTS[promptIdx]}”
         </p>
       </div>
 
-      {/* Active Match Tile */}
       <p className="mt-3 text-[10px] font-bold tracking-[0.04em] text-[#4D6268] uppercase">
         Conversas iniciadas
       </p>
@@ -443,26 +432,28 @@ export function MatchesPhoneScreen() {
             <span className="text-[12.5px] font-bold text-[#122F33]">
               Clara
             </span>
-            <BadgeCheck className="h-3.5 w-3.5 text-[#096451]" aria-hidden="true" />
+            <BadgeCheck
+              className="h-3.5 w-3.5 text-[#096451]"
+              aria-hidden="true"
+            />
           </div>
           <p className="truncate text-[10.5px] text-[#4D6268]">
             Namoro · Interesse mútuo hoje
           </p>
         </div>
-        <Heart className="h-4 w-4 text-[#096451]" aria-hidden="true" />
+        <Heart className="h-4 w-4 text-[#CC6447]" aria-hidden="true" />
       </div>
     </div>
   );
 }
 
 /* ========================================================================== */
-/* SCREEN 3: CONVERSAS (Faithful to chat_screen.dart & conversations_screen)  */
+/* SCREEN 3: CONVERSAS                                                        */
 /* ========================================================================== */
 
 export function ConversationsPhoneScreen() {
   return (
-    <div className="flex h-full flex-col bg-[#FCF9F2]">
-      {/* Chat Header faithful to ADR 0017 */}
+    <div className="flex h-full flex-col bg-[#FFFCF6]">
       <div className="flex items-center justify-between border-b border-[#D9E3DA] bg-[#F7F5EB] px-3 py-2.5">
         <div className="flex items-center gap-2">
           <div className="relative h-8 w-8 overflow-hidden rounded-full ring-1 ring-[#096451]/30">
@@ -477,19 +468,21 @@ export function ConversationsPhoneScreen() {
           <div>
             <p className="flex items-center gap-1 text-[12.5px] font-bold leading-tight text-[#122F33]">
               <span>Clara</span>
-              <BadgeCheck className="h-3.5 w-3.5 text-[#096451]" aria-hidden="true" />
+              <BadgeCheck
+                className="h-3.5 w-3.5 text-[#096451]"
+                aria-hidden="true"
+              />
             </p>
             <p className="text-[9.5px] font-semibold text-[#4D6268]">
               Namoro · Toque para ver perfil
             </p>
           </div>
         </div>
-        <span className="rounded-full border border-[#D9E3DA] bg-white px-2 py-0.5 text-[9.5px] font-semibold text-[#096451]">
+        <span className="rounded-full border border-[#D9E3DA] bg-white px-2 py-0.5 text-[9.5px] font-bold text-[#096451]">
           Proteção
         </span>
       </div>
 
-      {/* Subtle search hint bar */}
       <div className="border-b border-[#D9E3DA]/60 bg-white/70 px-3 py-1.5">
         <div className="flex items-center gap-1.5 text-[10px] text-[#4D6268]">
           <Search className="h-3 w-3" aria-hidden="true" />
@@ -497,7 +490,6 @@ export function ConversationsPhoneScreen() {
         </div>
       </div>
 
-      {/* Chat Messages */}
       <div className="flex flex-1 flex-col justify-center gap-2.5 px-3 py-3">
         <div className="self-center rounded-full bg-[#F0F3EC] px-2.5 py-0.5 text-[9.5px] font-semibold text-[#4D6268]">
           Hoje · Interesse mútuo
@@ -528,7 +520,6 @@ export function ConversationsPhoneScreen() {
         </div>
       </div>
 
-      {/* Safe Composer Bar */}
       <div className="border-t border-[#D9E3DA] bg-white px-3 py-2">
         <div className="flex items-center justify-between rounded-full border border-[#D9E3DA] bg-[#F7F5EB] px-3 py-1.5 text-[11px] text-[#4D6268]">
           <span>Escreva com respeito...</span>
@@ -542,7 +533,7 @@ export function ConversationsPhoneScreen() {
 }
 
 /* ========================================================================== */
-/* SCREEN 4: COMUNIDADE (Faithful to community_screen.dart)                   */
+/* SCREEN 4: COMUNIDADE                                                       */
 /* ========================================================================== */
 
 export function CommunityPhoneScreen() {
@@ -553,12 +544,11 @@ export function CommunityPhoneScreen() {
   const [prayedIds, setPrayedIds] = useState<Record<string, boolean>>({});
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FCF9F2] px-3.5 pt-2.5 pb-2">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FFFCF6] px-3.5 pb-2 pt-2.5">
       <h4 className="text-[17px] font-extrabold tracking-tight text-[#122F33]">
         Comunidade
       </h4>
 
-      {/* Real 3 Community Sections from community_screen.dart */}
       <div className="mt-2 flex gap-1.5">
         {(
           [
@@ -646,7 +636,7 @@ export function CommunityPhoneScreen() {
                 <p className="text-[10px] font-semibold text-[#4D6268]">
                   {pr.author}
                 </p>
-                <p className="font-app-serif mt-1 text-[11.5px] leading-[1.45] text-[#122F33]">
+                <p className="font-editorial mt-1 text-[11.5px] leading-[1.45] text-[#122F33]">
                   {pr.text}
                 </p>
                 <div className="mt-2 flex justify-end">
@@ -677,15 +667,14 @@ export function CommunityPhoneScreen() {
 }
 
 /* ========================================================================== */
-/* SCREEN 5: PERFIL (Faithful to preview.dart, meeting.dart & settings.dart)  */
+/* SCREEN 5: PERFIL (Zero shields — uses KeyRound & Lock per Design System)   */
 /* ========================================================================== */
 
 export function ProfilePhoneScreen() {
   const [discernmentMode, setDiscernmentMode] = useState(false);
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FCF9F2] px-3.5 pt-2.5 pb-2">
-      {/* Profile Summary Header */}
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#F7F5EB] to-[#FFFCF6] px-3.5 pb-2 pt-2.5">
       <div className="flex items-center gap-3 rounded-[18px] border border-[#D9E3DA] bg-white p-3">
         <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-[#096451]/30">
           <Image
@@ -699,7 +688,10 @@ export function ProfilePhoneScreen() {
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1 text-[14px] font-extrabold text-[#122F33]">
             <span>Clara, 27</span>
-            <BadgeCheck className="h-3.5 w-3.5 text-[#096451]" aria-hidden="true" />
+            <BadgeCheck
+              className="h-3.5 w-3.5 text-[#096451]"
+              aria-hidden="true"
+            />
           </p>
           <p className="text-[10.5px] text-[#4D6268]">
             Campinas · {discernmentMode ? "Namoro em pausa" : "Perfil pronto"}
@@ -707,7 +699,6 @@ export function ProfilePhoneScreen() {
         </div>
       </div>
 
-      {/* Como apareço pill */}
       <div className="mt-2.5 flex items-center justify-between rounded-[14px] bg-[#096451] px-3 py-2 text-white">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-bold">
           <Eye className="h-3.5 w-3.5 text-[#E7B769]" aria-hidden="true" />
@@ -718,9 +709,7 @@ export function ProfilePhoneScreen() {
         </span>
       </div>
 
-      {/* Grouped Real Controls */}
       <div className="mt-2.5 flex flex-1 flex-col gap-2">
-        {/* Modo Discernimento Interactive Toggle */}
         <button
           type="button"
           onClick={() => setDiscernmentMode((v) => !v)}
@@ -755,9 +744,8 @@ export function ProfilePhoneScreen() {
           </span>
         </button>
 
-        {/* Encontro Seguro */}
         <div className="flex items-center gap-2.5 rounded-[15px] border border-[#D9E3DA] bg-white px-3 py-2.5">
-          <ShieldCheck
+          <KeyRound
             className="h-4 w-4 shrink-0 text-[#096451]"
             aria-hidden="true"
           />
@@ -771,7 +759,6 @@ export function ProfilePhoneScreen() {
           </div>
         </div>
 
-        {/* Privacidade & LGPD */}
         <div className="flex items-center gap-2.5 rounded-[15px] border border-[#D9E3DA] bg-white px-3 py-2.5">
           <Lock
             className="h-4 w-4 shrink-0 text-[#096451]"

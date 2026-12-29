@@ -1,6 +1,13 @@
-# Vocare — Landing Page Oficial
+# Átrio — Landing Page Oficial
 
-Landing page editorial do **Vocare**, um ecossistema católico de relacionamentos com propósito, amizades autênticas e vida comunitária.
+Landing page editorial oficial do **Átrio**, um ecossistema católico de relacionamentos com propósito, amizades autênticas e vida comunitária.
+
+## Identidade e Design System
+
+- **Marca:** Átrio (*Do pátio da fé ao encontro diário.*)
+- **Símbolo oficial:** Logo 05 — Pombas em Aliança (`public/brand/atrio-logo-05.webp`)
+- **Tipografia:** Lora (display editorial) e Figtree (interface e leitura)
+- **Paleta oficial:** Pine Brand `#096451`, Pine Deep `#073D36`, Night Petrol `#0B202A`, Liturgical Gold `#E7B769`, Mint Glow `#8CE8C6`, Ivory `#FFFCF6` e Terracotta `#CC6447`.
 
 ## Estágio atual
 

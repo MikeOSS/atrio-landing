@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ArrowDownRight, Menu, X } from "lucide-react";
-import { VocareLogo } from "@/components/brand/VocareMark";
+import { AtrioLogo } from "@/components/brand/AtrioBrand";
+import { ATRIO_BRAND } from "@/config/brand";
 
 type NavId =
   | "jornada"
@@ -68,13 +69,13 @@ export function SiteHeader() {
     evaluate();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
-    window.addEventListener("vocare:header-refresh", schedule);
+    window.addEventListener("atrio:header-refresh", schedule);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      window.removeEventListener("vocare:header-refresh", schedule);
+      window.removeEventListener("atrio:header-refresh", schedule);
     };
   }, []);
 
@@ -89,9 +90,9 @@ export function SiteHeader() {
 
   const surfaceClass = isDarkZone
     ? scrolled
-      ? "header-glass-dark border-b border-ivory/10 shadow-[0_8px_30px_rgba(0,0,0,0.22)]"
+      ? "header-glass-dark border-b border-ivory/10 shadow-[0_8px_30px_rgba(0,0,0,0.28)]"
       : "border-b border-transparent bg-transparent"
-    : "header-glass-light border-b border-stone/90 shadow-[0_4px_24px_rgba(25,61,50,0.05)]";
+    : "header-glass-light border-b border-divider shadow-[0_4px_24px_rgba(7,61,54,0.06)]";
 
   return (
     <header
@@ -101,10 +102,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-[62px] max-w-[1340px] items-center justify-between px-5 sm:px-8 lg:h-[74px]">
         <a
           href="#inicio"
-          aria-label="Vocare, voltar ao início"
+          aria-label={`${ATRIO_BRAND.name}, voltar ao início`}
           className="group inline-flex items-center rounded-full py-1 transition-opacity duration-200 hover:opacity-90"
         >
-          <VocareLogo inverted={isDarkZone} />
+          <AtrioLogo inverted={isDarkZone} />
         </a>
 
         <nav
@@ -118,21 +119,21 @@ export function SiteHeader() {
                 key={item.id}
                 href={item.href}
                 aria-current={active ? "location" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 ${
+                className={`relative rounded-full px-3.5 py-2 text-[13.5px] font-semibold tracking-[0.01em] transition-colors duration-200 ${
                   isDarkZone
                     ? active
                       ? "text-ivory"
-                      : "text-ivory/74 hover:bg-ivory/[0.06] hover:text-ivory"
+                      : "text-ivory/76 hover:bg-ivory/[0.06] hover:text-ivory"
                     : active
-                      ? "text-evergreen"
-                      : "text-muted hover:bg-evergreen/[0.05] hover:text-evergreen"
+                      ? "text-pine-deep"
+                      : "text-muted hover:bg-pine/[0.06] hover:text-pine-deep"
                 }`}
               >
                 <span>{item.label}</span>
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-1 left-1/2 h-[1.5px] w-4 -translate-x-1/2 rounded-full transition-all duration-300 ${
-                    isDarkZone ? "bg-gold-light" : "bg-gold-ink"
+                  className={`pointer-events-none absolute bottom-1 left-1/2 h-[2px] w-4 -translate-x-1/2 rounded-full transition-all duration-300 ${
+                    isDarkZone ? "bg-mint" : "bg-pine"
                   } ${active ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"}`}
                 />
               </a>
@@ -143,10 +144,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <a
             href="#proposito"
-            className={`group hidden h-9.5 items-center gap-1.5 rounded-full border px-4 text-[13px] font-medium transition-all duration-250 sm:inline-flex ${
+            className={`group hidden h-9.5 items-center gap-1.5 rounded-full border px-4 text-[13px] font-semibold transition-all duration-250 sm:inline-flex ${
               isDarkZone
-                ? "border-gold/45 bg-ivory/[0.06] text-ivory backdrop-blur-sm hover:border-gold-light hover:bg-gold/15"
-                : "border-evergreen/20 bg-evergreen text-ivory hover:bg-evergreen-hover"
+                ? "border-gold/50 bg-night/45 text-ivory backdrop-blur-md hover:border-gold hover:bg-gold/18"
+                : "border-pine bg-pine text-white hover:bg-pine-hover"
             }`}
           >
             <span>Sobre o piloto</span>
@@ -160,12 +161,12 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-controls="vocare-mobile-nav"
+            aria-controls="atrio-mobile-nav"
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
               isDarkZone
-                ? "border-ivory/20 bg-vespers/40 text-ivory backdrop-blur-md hover:border-gold/50"
-                : "border-stone-strong bg-parchment text-evergreen hover:border-evergreen/40"
+                ? "border-ivory/22 bg-night/55 text-ivory backdrop-blur-md hover:border-gold/60"
+                : "border-divider bg-surface text-ink hover:border-pine/45"
             }`}
           >
             {mobileOpen ? (
@@ -182,14 +183,14 @@ export function SiteHeader() {
           <div
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 top-[62px] z-40 bg-vespers/45 backdrop-blur-[4px] lg:hidden"
+            className="fixed inset-0 top-[62px] z-40 bg-night/50 backdrop-blur-[4px] lg:hidden"
           />
           <div
-            id="vocare-mobile-nav"
+            id="atrio-mobile-nav"
             className={`relative z-50 border-t px-5 pb-6 pt-3 backdrop-blur-xl lg:hidden ${
               isDarkZone
-                ? "border-ivory/10 bg-vespers/96 text-ivory shadow-[0_24px_48px_rgba(0,0,0,0.45)]"
-                : "border-stone bg-parchment/98 text-evergreen shadow-[0_24px_48px_rgba(16,42,34,0.12)]"
+                ? "border-ivory/10 bg-night/96 text-ivory shadow-[0_24px_48px_rgba(0,0,0,0.48)]"
+                : "border-divider bg-ivory/98 text-ink shadow-[0_24px_48px_rgba(7,61,54,0.12)]"
             }`}
           >
             <nav aria-label="Navegação móvel" className="flex flex-col gap-1">
@@ -200,20 +201,22 @@ export function SiteHeader() {
                     key={`mob-${item.id}`}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-3.5 text-[15.5px] font-medium transition-colors ${
+                    className={`flex min-h-[48px] items-center justify-between rounded-2xl px-3.5 text-[15.5px] font-semibold transition-colors ${
                       isDarkZone
                         ? active
-                          ? "bg-ivory/10 text-gold-light"
+                          ? "bg-ivory/10 text-mint"
                           : "text-ivory/82 hover:bg-ivory/[0.06]"
                         : active
-                          ? "bg-evergreen/10 text-evergreen"
-                          : "text-graphite-soft hover:bg-evergreen/[0.05]"
+                          ? "bg-pine-soft text-pine-deep"
+                          : "text-ink-soft hover:bg-muted-botanical"
                     }`}
                   >
                     <span>{item.label}</span>
                     {active && (
                       <span
-                        className="h-1.5 w-1.5 rounded-full bg-gold"
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          isDarkZone ? "bg-mint" : "bg-pine"
+                        }`}
                         aria-hidden="true"
                       />
                     )}
@@ -224,16 +227,16 @@ export function SiteHeader() {
 
             <div
               className={`mt-4 border-t pt-4 ${
-                isDarkZone ? "border-ivory/10" : "border-stone"
+                isDarkZone ? "border-ivory/10" : "border-divider"
               }`}
             >
               <a
                 href="#proposito"
                 onClick={() => setMobileOpen(false)}
-                className={`flex h-11.5 w-full items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-medium transition-colors ${
+                className={`flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-[14.5px] font-bold transition-colors ${
                   isDarkZone
-                    ? "bg-gold text-vespers hover:bg-gold-light"
-                    : "bg-evergreen text-ivory hover:bg-evergreen-hover"
+                    ? "bg-mint text-ink hover:bg-ivory"
+                    : "bg-pine text-white hover:bg-pine-hover"
                 }`}
               >
                 <span>Conhecer o momento do piloto</span>

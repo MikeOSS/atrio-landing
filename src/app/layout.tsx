@@ -1,15 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Figtree, Lora } from "next/font/google";
+import { Figtree, Lora } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { ATRIO_BRAND } from "@/config/brand";
 import "./globals.css";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
 
 const lora = Lora({
   subsets: ["latin"],
@@ -21,35 +14,33 @@ const lora = Lora({
 
 const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-figtree",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Vocare — O amor também é uma vocação",
-  description:
-    "Conheça pessoas que compartilham sua fé, seus valores e seu propósito de vida. Um ecossistema católico de relacionamentos autênticos, amizade e comunidade.",
+  title: `${ATRIO_BRAND.name} — ${ATRIO_BRAND.heroHeadline}`,
+  description: `${ATRIO_BRAND.heroSubheadline} ${ATRIO_BRAND.shortDescription}`,
   keywords: [
-    "Vocare",
+    ATRIO_BRAND.name,
     "relacionamento católico",
     "comunidade católica",
     "amizade católica",
-    "vocação",
     "encontros com propósito",
+    "pátio da fé",
   ],
   openGraph: {
-    title: "Vocare — O amor também é uma vocação",
-    description:
-      "Um ecossistema humano fundamentado na fé católica: namoro com propósito, amizades autênticas e vida comunitária.",
+    title: `${ATRIO_BRAND.name} — ${ATRIO_BRAND.heroHeadline}`,
+    description: `${ATRIO_BRAND.slogan} ${ATRIO_BRAND.shortDescription}`,
     locale: "pt_BR",
     type: "website",
+    siteName: ATRIO_BRAND.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vocare — O amor também é uma vocação",
-    description:
-      "Conheça pessoas que compartilham sua fé, seus valores e seu propósito de vida.",
+    title: `${ATRIO_BRAND.name} — ${ATRIO_BRAND.heroHeadline}`,
+    description: ATRIO_BRAND.heroSubheadline,
   },
   robots: {
     index: true,
@@ -60,7 +51,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#193D32",
+  themeColor: ATRIO_BRAND.palette.pineDeep,
 };
 
 export default function RootLayout({
@@ -69,14 +60,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${cormorant.variable} ${lora.variable} ${figtree.variable}`}
-    >
-      <body className="bg-ivory text-graphite antialiased selection:bg-gold/30 selection:text-evergreen">
+    <html lang="pt-BR" className={`${lora.variable} ${figtree.variable}`}>
+      <body className="bg-ivory text-ink antialiased selection:bg-gold/30 selection:text-pine-deep">
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-evergreen focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-pine focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Ir para o conteúdo principal
         </a>

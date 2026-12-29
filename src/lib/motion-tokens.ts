@@ -1,10 +1,10 @@
-export const VOCARE_MOTION = {
+export const ATRIO_MOTION = {
   duration: {
-    instant: 0.16,
-    fast: 0.28,
-    base: 0.56,
-    editorial: 0.84,
-    cinematic: 1.15,
+    press: 0.11,
+    fast: 0.22,
+    base: 0.48,
+    editorial: 0.78,
+    cinematic: 1.05,
   },
   ease: {
     editorial: "expo.out",
@@ -12,7 +12,7 @@ export const VOCARE_MOTION = {
     breathe: "power2.inOut",
   },
   stagger: {
-    words: 0.055,
-    items: 0.09,
+    words: 0.052,
+    items: 0.045,
   },
 } as const;

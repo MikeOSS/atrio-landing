@@ -1,3 +1,5 @@
+import { ATRIO_BRAND } from "@/config/brand";
+
 export interface ScrollChapter {
   id: string;
   numeral: string;
@@ -15,9 +17,8 @@ export const SCROLL_CHAPTERS: readonly ScrollChapter[] = [
     numeral: "I",
     label: "O chamado",
     shortLabel: "O chamado",
-    headline: "Encontros que nascem de um propósito comum.",
-    description:
-      "Vocare vem do latim e significa chamar. Antes de deslizar perfis, propomos um espaço silencioso e verdadeiro para quem busca namoro com intenção, amizades sólidas e vida em comunidade.",
+    headline: "Do pátio da fé ao encontro que cria história.",
+    description: `${ATRIO_BRAND.name} é o pátio ensolarado diante da igreja onde as pessoas conversam após a Missa, fazem amigos e começam histórias reais — unindo namoro com propósito, amizades sólidas e comunidade viva.`,
     poeticNote: "Namoro verificado · Amizade · Comunidade",
     anchorProgress: 0.04,
   },
@@ -39,7 +40,7 @@ export const SCROLL_CHAPTERS: readonly ScrollChapter[] = [
     shortLabel: "A conexão",
     headline: "Quando o interesse é mútuo, a conversa começa com sentido.",
     description:
-      "Sem pressa nem artifícios. Um aviso sereno celebra a nova conexão e abre espaço para diálogos genuínos, apoiados por sugestões respeitosas de abertura e ferramentas de proteção sempre acessíveis.",
+      "Sem pressa nem artifícios. Uma celebração serena anuncia a nova conexão e abre espaço para diálogos genuínos, apoiados por sugestões respeitosas de abertura e ferramentas de proteção sempre acessíveis.",
     poeticNote: "Conversa gratuita · Sugestões de abertura",
     anchorProgress: 0.52,
   },
@@ -52,7 +53,7 @@ export const SCROLL_CHAPTERS: readonly ScrollChapter[] = [
     description:
       "Do vínculo individual à vida partilhada: acompanhe eventos presenciais, conheça paróquias e movimentos aprovados e reze pelas intenções do mural — mesmo com o perfil de descoberta privado.",
     poeticNote: "Eventos · Paróquias · Mural de oração",
-    anchorProgress: 0.75,
+    anchorProgress: 0.74,
   },
   {
     id: "proposito",
@@ -60,9 +61,8 @@ export const SCROLL_CHAPTERS: readonly ScrollChapter[] = [
     label: "O propósito",
     shortLabel: "O propósito",
     headline: "Um lugar construído com cuidado, antes de qualquer pressa.",
-    description:
-      "O Vocare está em preparação para um piloto adulto em Campinas e região, com foco rigoroso em segurança, privacidade e dignidade humana antes da abertura pública.",
-    poeticNote: "Piloto 18+ em preparação · Campinas e região",
+    description: `O ${ATRIO_BRAND.name} está em preparação para um piloto adulto em ${ATRIO_BRAND.pilotRegion}, com foco rigoroso em segurança, privacidade e dignidade humana antes da abertura pública.`,
+    poeticNote: ATRIO_BRAND.pilotBadgeCompact,
     anchorProgress: 0.94,
   },
 ] as const;
@@ -139,7 +139,8 @@ export const APP_FEATURES: readonly AppFeatureItem[] = [
       "Inscrição em eventos com privacidade de presença por padrão",
       "Mural de oração com opção anônima e gesto simples de «Rezei»",
     ],
-    screenCaption: "Aba Comunidade · Eventos, Paróquias e Oração · Dados sintéticos",
+    screenCaption:
+      "Aba Comunidade · Eventos, Paróquias e Oração · Dados sintéticos",
   },
   {
     id: "perfil",
@@ -167,7 +168,13 @@ export const SYNTHETIC_PROFILES = {
     verified: true,
     photo: "/images/profile-clara.jpg",
     bio: "Arquiteta apaixonada por patrimônio sacro, café coado no fim de tarde e boas conversas depois da Missa de domingo.",
-    hobbies: ["Leitura", "Música sacra", "Arquitetura", "Café especial", "Trilhas"],
+    hobbies: [
+      "Leitura",
+      "Música sacra",
+      "Arquitetura",
+      "Café especial",
+      "Trilhas",
+    ],
   },
   rafael: {
     name: "Rafael",
@@ -197,7 +204,8 @@ export const SYNTHETIC_EVENTS = [
     venue: "Paróquia Santa Cruz · Cambuí, Campinas",
     date: "Sáb, 18 mai · 16h00",
     category: "Formação e convivência",
-    detail: "Partilha do Evangelho do domingo seguida de café comunitário no claustro.",
+    detail:
+      "Partilha do Evangelho do domingo seguida de café comunitário no pátio.",
   },
   {
     id: "ev-2",
@@ -205,7 +213,8 @@ export const SYNTHETIC_EVENTS = [
     venue: "Capela Nossa Senhora das Graças · Taquaral",
     date: "Qui, 23 mai · 19h30",
     category: "Oração",
-    detail: "Momento aberto de silêncio, canto gregoriano e convivência no pátio.",
+    detail:
+      "Momento aberto de silêncio, canto gregoriano e convivência no pátio.",
   },
   {
     id: "ev-3",
@@ -213,7 +222,8 @@ export const SYNTHETIC_EVENTS = [
     venue: "Parque Portugal · Portão 1, Campinas",
     date: "Dom, 26 mai · 08h30",
     category: "Amizade",
-    detail: "Encontro leve ao ar livre para novas amizades após a Missa matinal.",
+    detail:
+      "Encontro leve ao ar livre para novas amizades após a Missa matinal.",
   },
 ] as const;
 
@@ -292,14 +302,13 @@ export const TRUST_PILLARS = [
 
 export const FAQ_ITEMS = [
   {
-    question: "Por que o aplicativo se chama Vocare?",
+    question: `Por que o aplicativo se chama ${ATRIO_BRAND.name}?`,
     answer:
-      "Vocare vem do latim e significa «chamar». O nome expressa a convicção de que amar bem — no namoro, na amizade e na vida em comunidade — é um chamado vivido com liberdade, beleza e responsabilidade.",
+      "Átrio é o pátio acolhedor diante da igreja onde as pessoas conversam depois da Missa, fazem novas amizades e iniciam histórias duradouras. O nome traduz o encontro humano vivido com naturalidade, fé e comunidade.",
   },
   {
-    question: "O Vocare já está disponível na App Store ou no Google Play?",
-    answer:
-      "Ainda não. O Vocare encontra-se em desenvolvimento e preparação rigorosa para um piloto fechado para adultos em Campinas e região. Nenhuma distribuição pública nas lojas foi autorizada até que todos os critérios de segurança, moderação e conformidade jurídica estejam concluídos.",
+    question: `O ${ATRIO_BRAND.name} já está disponível na App Store ou no Google Play?`,
+    answer: `Ainda não. O ${ATRIO_BRAND.name} encontra-se em desenvolvimento e preparação rigorosa para um piloto fechado para adultos em ${ATRIO_BRAND.pilotRegion}. Nenhuma distribuição pública nas lojas foi autorizada até que todos os critérios de segurança, moderação e conformidade jurídica estejam concluídos.`,
   },
   {
     question: "Posso participar apenas pela comunidade ou por amizades?",
