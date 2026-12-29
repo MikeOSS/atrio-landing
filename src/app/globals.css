@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Vocare — Editorial Sacred Palette */
+  --color-evergreen: #193D32;
+  --color-evergreen-hover: #143229;
+  --color-sanctuary: #102A22;
+  --color-vespers: #0B1D18;
+  --color-olive: #527565;
+  --color-olive-deep: #3B5A4C;
+  --color-olive-soft: #E5ECE8;
+
+  --color-gold: #C9A66B;
+  --color-gold-light: #E2C58E;
+  --color-gold-mist: #F3E9D6;
+  --color-gold-ink: #7D5D28;
+
+  --color-ivory: #F5EFE4;
+  --color-parchment: #FAF6EE;
+  --color-alabaster: #FFFDF9;
+  --color-stone: #E5DCCD;
+  --color-stone-strong: #D3C6B2;
+
+  --color-graphite: #202B28;
+  --color-graphite-soft: #394743;
+  --color-muted: #566560;
+
+  /* App-faithful accents (from Flutter Tokens) */
+  --color-pine: #096451;
+  --color-coral: #C4644A;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-app-serif: var(--font-lora), "Lora", Georgia, serif;
+  --font-sans: var(--font-figtree), "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-vespers);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-graphite);
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ========================================================================== */
+/* EDITORIAL TYPOGRAPHY SYSTEM                                                */
+/* ========================================================================== */
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-app-serif {
+  font-family: var(--font-app-serif);
+}
+
+.type-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 6.2vw, 5.6rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.type-chapter {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.1vw, 3.65rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.type-subchapter {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+.type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.type-body-editorial {
+  font-family: var(--font-sans);
+  font-size: clamp(0.975rem, 1.08vw, 1.085rem);
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+/* ========================================================================== */
+/* SURFACES, TEXTURES & GLASSMORPHISM                                         */
+/* ========================================================================== */
+
+.paper-grain {
+  background-image: radial-gradient(
+      rgba(25, 61, 50, 0.032) 1px,
+      transparent 0
+    );
+  background-size: 24px 24px;
+}
+
+.header-glass-dark {
+  background-color: rgba(11, 29, 24, 0.72);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.header-glass-light {
+  background-color: rgba(245, 239, 228, 0.84);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+.shadow-editorial {
+  box-shadow:
+    0 24px 56px -22px rgba(16, 42, 34, 0.16),
+    0 6px 18px -8px rgba(16, 42, 34, 0.08);
+}
+
+.shadow-device {
+  box-shadow:
+    0 34px 72px -18px rgba(11, 29, 24, 0.34),
+    0 12px 28px -10px rgba(11, 29, 24, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Focus rings */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ========================================================================== */
+/* AMBIENT KEYFRAMES (GPU COMPOSITED ONLY)                                    */
+/* ========================================================================== */
+
+@keyframes vocare-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes vocare-breathe {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes vocare-scroll-pulse {
+  0% {
+    transform: translate3d(0, -100%, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 120%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes vocare-gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-vocare-float {
+  animation: vocare-float 6.4s ease-in-out infinite;
+}
+
+.animate-vocare-float-delayed {
+  animation: vocare-float 7.2s ease-in-out 1.4s infinite;
+}
+
+.animate-vocare-breathe {
+  animation: vocare-breathe 5.8s ease-in-out infinite;
+}
+
+.animate-vocare-scroll-pulse {
+  animation: vocare-scroll-pulse 2.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.animate-gold-shimmer {
+  background-size: 200% auto;
+  animation: vocare-gold-shimmer 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vocare-float,
+  .animate-vocare-float-delayed,
+  .animate-vocare-breathe,
+  .animate-vocare-scroll-pulse,
+  .animate-gold-shimmer {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
