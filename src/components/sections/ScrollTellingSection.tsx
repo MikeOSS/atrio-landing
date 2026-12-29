@@ -8,19 +8,20 @@ import {
   Church,
   Heart,
   HeartHandshake,
+  KeyRound,
   MapPin,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { ensureGsapRegistered, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { VocareMark } from "@/components/brand/VocareMark";
+import { AtrioSymbol } from "@/components/brand/AtrioBrand";
+import { ATRIO_BRAND } from "@/config/brand";
 import {
   SCROLL_CHAPTERS,
   SYNTHETIC_EVENTS,
   SYNTHETIC_PARISHES,
   SYNTHETIC_PRAYERS,
   SYNTHETIC_PROFILES,
-} from "@/data/vocare-content";
+} from "@/data/atrio-content";
 
 /* ========================================================================== */
 /* DESKTOP PINNED 5-CHAPTER CINEMATIC SCROLL-TELLING (lg+)                    */
@@ -89,7 +90,6 @@ function ScrollTellingDesktop() {
           gsap.set(scrubberFillRef.current, { scaleX: 0 });
         }
 
-        // Chapter layers
         const ch1 = stage.querySelector("[data-st-ch1]");
         const phoneShell = stage.querySelector("[data-st-phone]");
         const screenDiscover = stage.querySelector("[data-st-screen-discover]");
@@ -106,7 +106,6 @@ function ScrollTellingDesktop() {
         const ch5 = stage.querySelector("[data-st-ch5]");
         const darkVeil = trigger.querySelector("[data-st-vespers-veil]");
 
-        // Initial states
         gsap.set(ch1, { opacity: 1, y: 0, scale: 1 });
         gsap.set(phoneShell, { opacity: 0, y: 54, scale: 0.9, x: 0 });
         gsap.set(screenDiscover, { opacity: 1 });
@@ -146,7 +145,6 @@ function ScrollTellingDesktop() {
 
         stRef.current = tl.scrollTrigger ?? null;
 
-        // Continuous golden thread & scrubber bar across 0 -> 10
         if (horizon) {
           tl.to(horizon, { strokeDashoffset: 0, duration: 10, ease: "none" }, 0);
         }
@@ -158,7 +156,7 @@ function ScrollTellingDesktop() {
           );
         }
 
-        // ACT I -> II (1.3 -> 2.4): O chamado dissolves smoothly as Smartphone rises for O encontro
+        // ACT I -> II
         tl.to(ch1, { opacity: 0, y: -24, scale: 0.96, duration: 0.85 }, 1.35)
           .to(
             phoneShell,
@@ -176,7 +174,7 @@ function ScrollTellingDesktop() {
             2.38
           );
 
-        // ACT II -> III (3.7 -> 6.0): Match celebration blooms -> Transitions into live Chat messages
+        // ACT II -> III
         tl.to([satLeft, satRight], { opacity: 0, y: -14, duration: 0.55 }, 3.7)
           .to(screenDiscover, { opacity: 0, duration: 0.45 }, 3.85)
           .to(
@@ -189,7 +187,6 @@ function ScrollTellingDesktop() {
             { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.2)" },
             4.0
           )
-          // Match transitions gracefully into Chat inside the same smartphone
           .to(matchAura, { opacity: 0, scale: 1.15, duration: 0.5 }, 4.85)
           .to(screenMatch, { opacity: 0, y: -10, duration: 0.4 }, 4.9)
           .to(screenChat, { opacity: 1, y: 0, duration: 0.45 }, 5.05)
@@ -197,7 +194,7 @@ function ScrollTellingDesktop() {
           .to(chatMsg2, { opacity: 1, y: 0, duration: 0.36 }, 5.48)
           .to(chatMsg3, { opacity: 1, y: 0, duration: 0.36 }, 5.75);
 
-        // ACT III -> IV (6.2 -> 8.0): Phone glides left -> Community ecosystem unfolds right
+        // ACT III -> IV
         tl.to(
           phoneShell,
           { x: -248, scale: 0.93, duration: 0.95, ease: "power3.inOut" },
@@ -221,8 +218,7 @@ function ScrollTellingDesktop() {
             6.62
           );
 
-        // ACT IV -> V (7.85 -> 10.0): Serene twilight transition to O propósito
-        // Dark veil finishes reaching opacity 1 BEFORE Chapter V text turns ivory at p=0.85
+        // ACT IV -> V (Night Petrol veil finishes BEFORE Chapter V text turns ivory at p=0.85)
         tl.to(phoneShell, { opacity: 0, x: -300, scale: 0.88, duration: 0.55 }, 7.85)
           .to(commPanel, { opacity: 0, x: 40, duration: 0.55 }, 7.85)
           .to(darkVeil, { opacity: 1, duration: 0.55, ease: "power2.out" }, 7.9)
@@ -241,24 +237,26 @@ function ScrollTellingDesktop() {
   const isVespers = activeIdx === 4;
 
   useEffect(() => {
-    window.dispatchEvent(new Event("vocare:header-refresh"));
+    window.dispatchEvent(new Event("atrio:header-refresh"));
   }, [isVespers]);
 
   if (reducedMotion) {
     return (
       <div className="hidden bg-ivory py-20 lg:block">
         <div className="mx-auto max-w-[1120px] space-y-8 px-8">
-          <p className="type-eyebrow text-gold-ink">A JORNADA VOCARE</p>
+          <p className="type-eyebrow text-gold-ink">
+            A JORNADA {ATRIO_BRAND.name.toUpperCase()}
+          </p>
           <div className="grid grid-cols-5 gap-4">
             {SCROLL_CHAPTERS.map((ch) => (
               <div
                 key={ch.id}
-                className="rounded-2xl border border-stone bg-alabaster p-5"
+                className="rounded-2xl border border-divider bg-surface p-5"
               >
                 <p className="font-editorial text-2xl text-gold-ink">
                   {ch.numeral}
                 </p>
-                <h3 className="mt-2 font-editorial text-xl font-medium text-evergreen">
+                <h3 className="mt-2 font-editorial text-xl font-semibold text-ink">
                   {ch.label}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-muted">
@@ -278,30 +276,29 @@ function ScrollTellingDesktop() {
     <div ref={triggerRef} className="relative hidden lg:block">
       <div
         data-header-dark={isVespers ? "true" : undefined}
-        className="paper-grain relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-ivory px-8 pb-6 pt-[86px] text-graphite"
+        className="paper-grain relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-ivory px-8 pb-6 pt-[86px] text-ink"
       >
-        {/* Soft sunrise warm halo on ivory */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 72% 48% at 50% 42%, rgba(201, 166, 107, 0.14) 0%, rgba(245, 239, 228, 0) 74%)",
+              "radial-gradient(ellipse 72% 48% at 50% 42%, rgba(231, 183, 105, 0.14) 0%, rgba(255, 252, 246, 0) 74%)",
           }}
         />
 
-        {/* Chapter V Deep Evergreen Sanctuary Veil (scroll-scrubbed opacity 0 -> 1) */}
+        {/* Chapter V Official Pine Deep -> Night Petrol Veil */}
         <div
           data-st-vespers-veil
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 opacity-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 60% at 50% 35%, #1E473A 0%, #133128 52%, #0C201A 100%)",
+              "radial-gradient(ellipse 80% 60% at 50% 30%, #096451 0%, #073D36 42%, #0B202A 100%)",
           }}
         />
 
-        {/* Continuous Golden Narrative Path Line */}
+        {/* Continuous Liturgical Gold Narrative Path Line */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-[55%] z-[1] -translate-y-1/2"
@@ -314,15 +311,17 @@ function ScrollTellingDesktop() {
           >
             <path
               d="M 0 60 C 260 18, 480 102, 720 60 C 960 18, 1180 102, 1440 60"
-              stroke={isVespers ? "rgba(245,239,228,0.12)" : "rgba(25,61,50,0.1)"}
+              stroke={
+                isVespers ? "rgba(255,252,246,0.14)" : "rgba(18,47,51,0.1)"
+              }
               strokeWidth="1.2"
               vectorEffect="non-scaling-stroke"
             />
             <path
               ref={horizonPathRef}
               d="M 0 60 C 260 18, 480 102, 720 60 C 960 18, 1180 102, 1440 60"
-              stroke="#C9A66B"
-              strokeWidth="1.75"
+              stroke="#E7B769"
+              strokeWidth="1.9"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
@@ -332,7 +331,7 @@ function ScrollTellingDesktop() {
         <div className="relative z-20 mx-auto flex w-full max-w-[840px] shrink-0 flex-col items-center text-center">
           <div
             className={`type-eyebrow inline-flex items-center gap-2.5 transition-colors duration-500 ${
-              isVespers ? "text-gold-light" : "text-gold-ink"
+              isVespers ? "text-gold" : "text-gold-ink"
             }`}
           >
             <span>CAPÍTULO {chapter.numeral} DE V</span>
@@ -345,7 +344,7 @@ function ScrollTellingDesktop() {
           <h2
             key={chapter.id}
             className={`type-chapter mt-2.5 transition-colors duration-500 ${
-              isVespers ? "text-ivory" : "text-evergreen"
+              isVespers ? "text-ivory" : "text-ink"
             }`}
           >
             {chapter.headline}
@@ -353,7 +352,7 @@ function ScrollTellingDesktop() {
 
           <p
             className={`mt-2.5 max-w-[60ch] text-balance text-[14.5px] leading-[1.6] transition-colors duration-500 xl:text-[15.5px] ${
-              isVespers ? "text-ivory/80" : "text-muted"
+              isVespers ? "text-secondary-dark" : "text-muted"
             }`}
           >
             {chapter.description}
@@ -373,37 +372,30 @@ function ScrollTellingDesktop() {
               ref={stageRef}
               className="relative mx-auto flex h-[456px] w-full items-center justify-center"
             >
-              {/* ========================================================== */}
-              {/* LAYER 1 — CAPÍTULO I: O CHAMADO                            */}
-              {/* ========================================================== */}
+              {/* LAYER 1 — CAPÍTULO I: O CHAMADO (Official Logo 05 Medallion) */}
               <div
                 data-st-ch1
                 className="absolute inset-0 flex items-center justify-center will-change-transform"
               >
                 <div className="grid w-full max-w-[940px] grid-cols-12 items-center gap-8">
-                  <div className="col-span-4 space-y-2 border-l border-gold/55 pl-5 text-left">
-                    <p className="type-eyebrow text-gold-ink">DO LATIM</p>
-                    <p className="font-editorial text-[2.2rem] italic leading-none text-evergreen">
-                      vocāre
+                  <div className="col-span-4 space-y-2 border-l-2 border-gold pl-5 text-left">
+                    <p className="type-eyebrow text-gold-ink">O SIGNIFICADO</p>
+                    <p className="font-editorial text-[2.25rem] font-semibold leading-none text-pine-deep">
+                      {ATRIO_BRAND.name}
                     </p>
-                    <p className="text-[13.5px] leading-[1.58] text-muted">
-                      Chamar pelo nome. Um convite a relações que edificam,
-                      longe da superficialidade.
+                    <p className="text-[13.5px] leading-[1.6] text-muted">
+                      O pátio diante da igreja onde a conversa depois da Missa
+                      aproxima corações e faz nascer amizades e famílias.
                     </p>
                   </div>
 
                   <div className="col-span-4 flex flex-col items-center justify-center">
-                    <div className="relative flex h-[230px] w-[190px] items-center justify-center rounded-t-full border border-gold/45 bg-alabaster/90 shadow-editorial">
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-3 rounded-t-full border border-evergreen/10"
-                      />
-                      <VocareMark
-                        className="h-24 w-20"
-                        strokeColor="#193D32"
-                        accentColor="#C9A66B"
-                      />
-                    </div>
+                    <AtrioSymbol
+                      variant="medallion"
+                      className="h-[196px] w-[196px] ring-2 ring-gold/45 shadow-[0_24px_52px_-16px_rgba(7,61,54,0.28)]"
+                      size={220}
+                      alt={`${ATRIO_BRAND.name} — Pombas em Aliança`}
+                    />
                   </div>
 
                   <div className="col-span-4 space-y-3 text-left">
@@ -423,9 +415,9 @@ function ScrollTellingDesktop() {
                     ].map((pillar) => (
                       <div
                         key={pillar.title}
-                        className="rounded-2xl border border-stone bg-alabaster/92 px-4 py-3"
+                        className="rounded-[20px] border border-divider bg-surface px-4 py-3"
                       >
-                        <p className="text-[13.5px] font-semibold text-evergreen">
+                        <p className="text-[13.5px] font-bold text-ink">
                           {pillar.title}
                         </p>
                         <p className="mt-0.5 text-[12px] text-muted">
@@ -437,20 +429,21 @@ function ScrollTellingDesktop() {
                 </div>
               </div>
 
-              {/* ========================================================== */}
-              {/* LAYER 2 & 3 — SATELLITE AFFINITY CARDS (CAPÍTULO II)       */}
-              {/* ========================================================== */}
+              {/* SATELLITE AFFINITY CARDS (CAPÍTULO II) */}
               <div
                 data-st-sat-left
-                className="pointer-events-none absolute left-[6%] top-[24%] z-20 w-[238px] rounded-[20px] border border-stone bg-alabaster/96 p-4 shadow-editorial backdrop-blur-md xl:left-[10%]"
+                className="pointer-events-none absolute left-[6%] top-[24%] z-20 w-[238px] rounded-[22px] border border-divider bg-surface p-4 shadow-editorial xl:left-[10%]"
               >
-                <div className="flex items-center gap-2 text-evergreen">
-                  <Sparkles className="h-4 w-4 text-gold-ink" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-pine-deep">
+                  <Sparkles
+                    className="h-4 w-4 text-gold-ink"
+                    aria-hidden="true"
+                  />
                   <span className="text-[11px] font-bold tracking-[0.06em] uppercase">
                     Afinidade explicável
                   </span>
                 </div>
-                <p className="font-editorial mt-2 text-[20px] leading-snug text-evergreen">
+                <p className="font-editorial mt-2 text-[20px] font-semibold leading-snug text-ink">
                   “Interesses em comum”
                 </p>
                 <p className="mt-1 text-[12px] leading-relaxed text-muted">
@@ -461,15 +454,15 @@ function ScrollTellingDesktop() {
 
               <div
                 data-st-sat-right
-                className="pointer-events-none absolute right-[6%] top-[44%] z-20 w-[244px] rounded-[20px] border border-stone bg-alabaster/96 p-4 shadow-editorial backdrop-blur-md xl:right-[10%]"
+                className="pointer-events-none absolute right-[6%] top-[44%] z-20 w-[244px] rounded-[22px] border border-divider bg-surface p-4 shadow-editorial xl:right-[10%]"
               >
-                <div className="flex items-center gap-2 text-evergreen">
-                  <BadgeCheck className="h-4 w-4 text-pine" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-pine">
+                  <BadgeCheck className="h-4 w-4" aria-hidden="true" />
                   <span className="text-[11px] font-bold tracking-[0.06em] uppercase">
                     Identidade verificada
                   </span>
                 </div>
-                <p className="mt-2 text-[13px] font-semibold text-graphite">
+                <p className="mt-2 text-[13px] font-bold text-ink">
                   Proximidade aproximada · 6 km
                 </p>
                 <p className="mt-1 text-[12px] leading-relaxed text-muted">
@@ -478,37 +471,31 @@ function ScrollTellingDesktop() {
                 </p>
               </div>
 
-              {/* ========================================================== */}
-              {/* CENTRAL PROTAGONIST SMARTPHONE (CAPÍTULOS II, III & IV)    */}
-              {/* ========================================================== */}
+              {/* CENTRAL PROTAGONIST SMARTPHONE */}
               <div
                 data-st-phone
                 className="relative z-30 will-change-transform"
               >
-                {/* Golden Match Celebration Aura behind device */}
                 <div
                   data-st-match-aura
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-12 -z-10 rounded-full blur-3xl"
                   style={{
                     background:
-                      "radial-gradient(circle, rgba(201, 166, 107, 0.42) 0%, rgba(25, 61, 50, 0.16) 52%, transparent 74%)",
+                      "radial-gradient(circle, rgba(204, 100, 71, 0.34) 0%, rgba(231, 183, 105, 0.28) 46%, transparent 74%)",
                   }}
                 />
 
-                {/* Smartphone Hardware Bezel */}
-                <div className="shadow-device relative flex h-[446px] w-[244px] flex-col rounded-[38px] border border-gold/30 bg-gradient-to-b from-[#243B33] via-[#132821] to-[#0B1914] p-[7px]">
-                  <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[31px] bg-[#FCF9F2] text-[#122F33]">
-                    {/* Status Bar */}
+                <div className="shadow-device relative flex h-[446px] w-[244px] flex-col rounded-[38px] border border-gold/30 bg-gradient-to-b from-[#1D3E48] via-[#0F2833] to-[#08171F] p-[7px]">
+                  <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[31px] bg-[#FFFCF6] text-[#122F33]">
                     <div className="flex shrink-0 items-center justify-between bg-[#F7F5EB] px-4 pb-1 pt-2 text-[9.5px] font-semibold text-[#122F33] tabular-nums">
                       <span>9:41</span>
                       <span className="h-3.5 w-14 rounded-full bg-[#122F33]" />
                       <span className="text-[8.5px] text-[#4D6268]">5G</span>
                     </div>
 
-                    {/* Dynamic Viewport Inside Smartphone */}
                     <div className="relative min-h-0 flex-1 overflow-hidden">
-                      {/* SUB-SCREEN A: DESCOBRIR (Chapter II) */}
+                      {/* SUB-SCREEN A: DESCOBRIR */}
                       <div
                         data-st-screen-discover
                         className="absolute inset-0 flex flex-col p-2.5"
@@ -517,7 +504,7 @@ function ScrollTellingDesktop() {
                           <span className="text-[12px] font-extrabold text-[#122F33]">
                             Namoro
                           </span>
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-white px-2 py-0.5 text-[9px] font-semibold text-[#096451] ring-1 ring-[#D9E3DA]">
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-white px-2 py-0.5 text-[9px] font-bold text-[#096451] ring-1 ring-[#D9E3DA]">
                             <MapPin className="h-2.5 w-2.5" />
                             Campinas
                           </span>
@@ -529,9 +516,9 @@ function ScrollTellingDesktop() {
                               alt="Perfil sintético de Clara"
                               fill
                               sizes="240px"
-                              className="object-cover object-top"
+                              className="object-cover object-[50%_24%]"
                             />
-                            <span className="absolute bottom-2 left-2 rounded-full bg-[#122F33]/88 px-2 py-0.5 text-[8.5px] font-semibold text-[#FCF9F2]">
+                            <span className="absolute bottom-2 left-2 rounded-full bg-[#122F33]/90 px-2 py-0.5 text-[8.5px] font-semibold text-[#FFFCF6]">
                               Interesses em comum
                             </span>
                           </div>
@@ -547,7 +534,7 @@ function ScrollTellingDesktop() {
                               {["Leitura", "Música sacra", "Café"].map((t) => (
                                 <span
                                   key={t}
-                                  className="rounded-full bg-[#F0F3EC] px-2 py-0.5 text-[8.5px] font-semibold text-[#122F33]"
+                                  className="rounded-full bg-[#F0F3EC] px-2 py-0.5 text-[8.5px] font-bold text-[#122F33]"
                                 >
                                   {t}
                                 </span>
@@ -557,13 +544,13 @@ function ScrollTellingDesktop() {
                         </div>
                       </div>
 
-                      {/* SUB-SCREEN B: MATCH CELEBRATION (Chapter III-A) */}
+                      {/* SUB-SCREEN B: MATCH CELEBRATION (Terracotta + Gold + Pine Deep) */}
                       <div
                         data-st-screen-match
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#193D32] to-[#0F2720] px-4 text-center text-ivory"
+                        className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#073D36] to-[#0B202A] px-4 text-center text-ivory"
                       >
                         <div className="relative flex items-center justify-center">
-                          <div className="relative -mr-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold-light">
+                          <div className="relative -mr-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold">
                             <Image
                               src={SYNTHETIC_PROFILES.rafael.photo}
                               alt="Rafael"
@@ -572,7 +559,7 @@ function ScrollTellingDesktop() {
                               className="object-cover object-top"
                             />
                           </div>
-                          <div className="relative -ml-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold-light">
+                          <div className="relative -ml-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold">
                             <Image
                               src={SYNTHETIC_PROFILES.clara.photo}
                               alt="Clara"
@@ -581,26 +568,26 @@ function ScrollTellingDesktop() {
                               className="object-cover object-top"
                             />
                           </div>
-                          <span className="absolute flex h-8 w-8 items-center justify-center rounded-full bg-gold text-vespers shadow-lg">
+                          <span className="absolute flex h-8 w-8 items-center justify-center rounded-full bg-terracotta text-ivory shadow-lg">
                             <Heart className="h-4 w-4 fill-current" />
                           </span>
                         </div>
-                        <p className="type-eyebrow mt-5 text-gold-light">
+                        <p className="type-eyebrow mt-5 text-gold">
                           NOVA CONEXÃO
                         </p>
-                        <p className="font-editorial mt-1.5 text-[24px] leading-tight text-ivory">
+                        <p className="font-editorial mt-1.5 text-[23px] font-semibold leading-tight text-ivory">
                           O interesse é mútuo!
                         </p>
-                        <p className="mt-2 text-[10.5px] leading-relaxed text-ivory/78">
+                        <p className="mt-2 text-[10.5px] leading-relaxed text-secondary-dark">
                           Vocês compartilham valores e objetivos. Comece uma
                           conversa no seu ritmo.
                         </p>
                       </div>
 
-                      {/* SUB-SCREEN C: PROGRESSIVE CHAT (Chapter III-B & IV) */}
+                      {/* SUB-SCREEN C: PROGRESSIVE CHAT */}
                       <div
                         data-st-screen-chat
-                        className="absolute inset-0 flex flex-col bg-[#FCF9F2]"
+                        className="absolute inset-0 flex flex-col bg-[#FFFCF6]"
                       >
                         <div className="flex items-center gap-2 border-b border-[#D9E3DA] bg-[#F7F5EB] px-3 py-2">
                           <div className="relative h-7 w-7 overflow-hidden rounded-full">
@@ -616,7 +603,7 @@ function ScrollTellingDesktop() {
                             <p className="text-[11px] font-bold text-[#122F33]">
                               Clara
                             </p>
-                            <p className="text-[8.5px] text-[#096451]">
+                            <p className="text-[8.5px] font-semibold text-[#096451]">
                               Namoro · Identidade verificada
                             </p>
                           </div>
@@ -648,7 +635,7 @@ function ScrollTellingDesktop() {
                         <div className="border-t border-[#D9E3DA] bg-white px-2.5 py-2">
                           <div className="flex items-center justify-between rounded-full border border-[#D9E3DA] bg-[#F7F5EB] px-2.5 py-1 text-[9.5px] text-[#4D6268]">
                             <span>Conversa gratuita e protegida</span>
-                            <ShieldCheck className="h-3 w-3 text-[#096451]" />
+                            <KeyRound className="h-3 w-3 text-[#096451]" />
                           </div>
                         </div>
                       </div>
@@ -657,18 +644,16 @@ function ScrollTellingDesktop() {
                 </div>
               </div>
 
-              {/* ========================================================== */}
-              {/* LAYER 4 — CAPÍTULO IV: COMUNIDADE CONECTADA                */}
-              {/* ========================================================== */}
+              {/* LAYER 4 — CAPÍTULO IV: COMUNIDADE CONECTADA */}
               <div
                 data-st-comm
                 className="absolute right-[4%] z-20 flex w-[490px] flex-col gap-3.5 will-change-transform xl:right-[6%] xl:w-[530px]"
               >
                 <div
                   data-st-comm-card
-                  className="flex items-start gap-3.5 rounded-[22px] border border-stone bg-alabaster/96 p-4 shadow-editorial"
+                  className="flex items-start gap-3.5 rounded-[22px] border border-divider bg-surface p-4 shadow-editorial"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-evergreen text-gold-light">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-pine text-ivory">
                     <Calendar className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -676,11 +661,11 @@ function ScrollTellingDesktop() {
                       <p className="text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
                         Agenda de eventos
                       </p>
-                      <span className="rounded-full bg-olive-soft px-2.5 py-0.5 text-[10.5px] font-semibold text-evergreen">
+                      <span className="rounded-full bg-pine-soft px-2.5 py-0.5 text-[10.5px] font-bold text-pine-deep">
                         {SYNTHETIC_EVENTS[0].date}
                       </span>
                     </div>
-                    <p className="mt-1 font-editorial text-[21px] font-medium leading-tight text-evergreen">
+                    <p className="mt-1 font-editorial text-[20px] font-semibold leading-tight text-ink">
                       {SYNTHETIC_EVENTS[0].title}
                     </p>
                     <p className="mt-0.5 text-[12.5px] text-muted">
@@ -692,15 +677,15 @@ function ScrollTellingDesktop() {
                 <div className="grid grid-cols-2 gap-3.5">
                   <div
                     data-st-comm-card
-                    className="rounded-[22px] border border-stone bg-alabaster/96 p-4 shadow-editorial"
+                    className="rounded-[22px] border border-divider bg-surface p-4 shadow-editorial"
                   >
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-olive-soft text-evergreen">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-pine-soft text-pine">
                       <Church className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <p className="mt-2.5 text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
                       Paróquias &amp; Movimentos
                     </p>
-                    <p className="mt-1 text-[14px] font-semibold text-evergreen">
+                    <p className="mt-1 text-[14px] font-bold text-ink">
                       {SYNTHETIC_PARISHES[1].name}
                     </p>
                     <p className="mt-0.5 text-[12px] text-muted">
@@ -710,52 +695,49 @@ function ScrollTellingDesktop() {
 
                   <div
                     data-st-comm-card
-                    className="rounded-[22px] border border-gold/40 bg-[#FFFDF8] p-4 shadow-editorial"
+                    className="rounded-[22px] border border-gold/45 bg-ivory-warm p-4 shadow-editorial"
                   >
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gold-mist text-gold-ink">
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gold/22 text-gold-ink">
                       <HeartHandshake className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <p className="mt-2.5 text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
                       Mural de oração
                     </p>
-                    <p className="font-app-serif mt-1 text-[12.5px] italic leading-[1.45] text-graphite">
+                    <p className="font-editorial mt-1 text-[12.5px] italic leading-[1.48] text-ink">
                       “{SYNTHETIC_PRAYERS[0].text}”
                     </p>
-                    <p className="mt-2 text-[11px] font-semibold text-evergreen">
+                    <p className="mt-2 text-[11px] font-bold text-pine">
                       Rezei · {SYNTHETIC_PRAYERS[0].initialCount} pessoas
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* ========================================================== */}
-              {/* LAYER 5 — CAPÍTULO V: O PROPÓSITO                          */}
-              {/* ========================================================== */}
+              {/* LAYER 5 — CAPÍTULO V: O PROPÓSITO (Official Logo 05 Dark Cutout) */}
               <div
                 data-st-ch5
                 className="absolute inset-0 flex flex-col items-center justify-center text-center will-change-transform"
               >
-                <div className="relative flex h-[146px] w-[124px] items-center justify-center rounded-t-full border border-gold/45 bg-ivory/[0.04] backdrop-blur-sm">
-                  <VocareMark
-                    className="h-20 w-16"
-                    strokeColor="#F5EFE4"
-                    accentColor="#E2C58E"
-                  />
-                </div>
-                <p className="font-editorial mt-6 max-w-[24ch] text-[30px] italic leading-[1.2] text-gold-light">
+                <AtrioSymbol
+                  variant="dark-cutout"
+                  className="h-[132px] w-[132px] drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
+                  size={160}
+                  alt={`${ATRIO_BRAND.name} — Pombas em Aliança`}
+                />
+                <p className="font-editorial mt-5 max-w-[26ch] text-[27px] italic leading-[1.24] text-gold">
                   “Que o encontro seja início de caminho — nunca apenas um
                   instante passageiro.”
                 </p>
                 <div className="mt-6 flex items-center gap-4">
                   <a
                     href="#aplicativo"
-                    className="inline-flex h-11 items-center rounded-full bg-ivory px-6 text-[13.5px] font-medium text-evergreen transition-colors hover:bg-gold-mist"
+                    className="inline-flex h-11 items-center rounded-full bg-mint px-6 text-[13.5px] font-bold text-ink transition-colors hover:bg-ivory"
                   >
                     Explorar todas as telas do aplicativo
                   </a>
                   <a
                     href="#proposito"
-                    className="inline-flex h-11 items-center rounded-full border border-ivory/25 px-5 text-[13.5px] font-medium text-ivory/90 transition-colors hover:border-gold-light hover:text-gold-light"
+                    className="inline-flex h-11 items-center rounded-full border border-ivory/25 px-5 text-[13.5px] font-semibold text-ivory/90 transition-colors hover:border-gold hover:text-gold"
                   >
                     Estágio do piloto
                   </a>
@@ -769,12 +751,12 @@ function ScrollTellingDesktop() {
         <div className="relative z-20 mx-auto w-full max-w-[1040px] shrink-0">
           <div
             className={`relative h-[2px] w-full overflow-hidden rounded-full ${
-              isVespers ? "bg-ivory/15" : "bg-stone"
+              isVespers ? "bg-ivory/15" : "bg-divider"
             }`}
           >
             <div
               ref={scrubberFillRef}
-              className="h-full w-full origin-left bg-gradient-to-r from-evergreen via-gold to-gold-light"
+              className="h-full w-full origin-left bg-gradient-to-r from-pine via-gold to-mint"
             />
           </div>
 
@@ -790,32 +772,32 @@ function ScrollTellingDesktop() {
                   className={`group inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-left transition-colors ${
                     isVespers
                       ? "hover:bg-ivory/[0.08]"
-                      : "hover:bg-evergreen/[0.05]"
+                      : "hover:bg-pine/[0.06]"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`h-1.5 w-1.5 rounded-full transition-colors ${
                       isActive
-                        ? "bg-gold"
+                        ? isVespers
+                          ? "bg-mint"
+                          : "bg-pine"
                         : isPassed
-                          ? isVespers
-                            ? "bg-ivory/60"
-                            : "bg-evergreen/65"
+                          ? "bg-gold"
                           : isVespers
-                            ? "bg-ivory/20"
-                            : "bg-stone-strong"
+                            ? "bg-ivory/22"
+                            : "bg-outline/45"
                     }`}
                   />
                   <span
-                    className={`text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors ${
+                    className={`text-[11px] font-bold tracking-[0.08em] uppercase transition-colors ${
                       isActive
                         ? isVespers
-                          ? "text-gold-light"
-                          : "text-evergreen"
+                          ? "text-gold"
+                          : "text-pine-deep"
                         : isVespers
-                          ? "text-ivory/55 group-hover:text-ivory/85"
-                          : "text-muted group-hover:text-evergreen"
+                          ? "text-secondary-dark/70 group-hover:text-ivory"
+                          : "text-muted group-hover:text-pine-deep"
                     }`}
                   >
                     {item.numeral} · {item.shortLabel}
@@ -827,7 +809,6 @@ function ScrollTellingDesktop() {
         </div>
       </div>
 
-      {/* Screen-reader full narrative index */}
       <div className="sr-only">
         {SCROLL_CHAPTERS.map((ch) => (
           <article key={`sr-${ch.id}`}>
@@ -843,8 +824,7 @@ function ScrollTellingDesktop() {
 }
 
 /* ========================================================================== */
-/* MOBILE SMOOTH EDITORIAL SCROLL-TELLING (< lg) — 320px to 430px Perfected   */
-/* Zero sticky scroll traps, zero overflow, smooth golden vertical thread     */
+/* MOBILE SMOOTH EDITORIAL SCROLL-TELLING (< lg)                              */
 /* ========================================================================== */
 
 function ScrollTellingMobile() {
@@ -882,57 +862,53 @@ function ScrollTellingMobile() {
 
   return (
     <div ref={rootRef} className="paper-grain relative bg-ivory lg:hidden">
-      {/* Gentle gradient bridge out of the dark mobile Hero */}
       <div
         aria-hidden="true"
-        className="h-14 w-full bg-gradient-to-b from-vespers to-ivory"
+        className="h-14 w-full bg-gradient-to-b from-night to-ivory"
       />
 
       <div className="mx-auto max-w-[520px] px-5 pb-16 pt-4 sm:px-7">
         <div className="text-center">
-          <p className="type-eyebrow text-gold-ink">A NARRATIVA VOCARE</p>
-          <h2 className="type-chapter mt-2.5 text-evergreen">
+          <p className="type-eyebrow text-gold-ink">
+            A NARRATIVA {ATRIO_BRAND.name.toUpperCase()}
+          </p>
+          <h2 className="type-chapter mt-2.5 text-ink">
             Cinco passos de um encontro verdadeiro.
           </h2>
         </div>
 
-        {/* Continuous Vertical Golden Spine */}
-        <div className="relative mt-10 space-y-12 before:pointer-events-none before:absolute before:bottom-8 before:left-[15px] before:top-4 before:w-px before:bg-gradient-to-b before:from-gold/25 before:via-gold before:to-evergreen/30">
+        <div className="relative mt-10 space-y-12 before:pointer-events-none before:absolute before:bottom-8 before:left-[15px] before:top-4 before:w-px before:bg-gradient-to-b before:from-gold/25 before:via-gold before:to-pine/35">
           {SCROLL_CHAPTERS.map((ch, idx) => (
             <article
               key={`mob-ch-${ch.id}`}
               data-mob-beat
               className="relative pl-10"
             >
-              {/* Roman Numeral Medallion on the Spine */}
-              <span className="absolute left-0 top-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-gold/60 bg-alabaster font-editorial text-[14px] font-semibold text-evergreen shadow-sm">
+              <span className="absolute left-0 top-0.5 flex h-8 w-8 items-center justify-center rounded-full border border-gold/65 bg-surface font-editorial text-[14px] font-semibold text-pine-deep shadow-sm">
                 {ch.numeral}
               </span>
 
               <p className="type-eyebrow text-gold-ink">
                 CAPÍTULO {ch.numeral} · {ch.label}
               </p>
-              <h3 className="type-subchapter mt-1.5 text-evergreen">
+              <h3 className="type-subchapter mt-1.5 text-ink">
                 {ch.headline}
               </h3>
               <p className="mt-2.5 text-[14.5px] leading-[1.64] text-muted">
                 {ch.description}
               </p>
 
-              {/* Bespoke Compact Visual Artifact per Chapter */}
               <div className="mt-4">
                 {idx === 0 && (
-                  <div className="flex items-center gap-4 rounded-2xl border border-stone bg-alabaster p-4">
-                    <div className="flex h-14 w-12 shrink-0 items-center justify-center rounded-t-full border border-gold/45 bg-ivory">
-                      <VocareMark
-                        className="h-9 w-7"
-                        strokeColor="#193D32"
-                        accentColor="#C9A66B"
-                      />
-                    </div>
+                  <div className="flex items-center gap-4 rounded-[22px] border border-divider bg-surface p-4">
+                    <AtrioSymbol
+                      variant="medallion"
+                      className="h-14 w-14"
+                      size={72}
+                    />
                     <div>
-                      <p className="font-editorial text-[22px] italic leading-none text-evergreen">
-                        vocāre
+                      <p className="font-editorial text-[21px] font-semibold leading-none text-pine-deep">
+                        {ATRIO_BRAND.name}
                       </p>
                       <p className="mt-1 text-[12.5px] text-muted">
                         Namoro verificado · Amizade · Comunidade
@@ -942,22 +918,22 @@ function ScrollTellingMobile() {
                 )}
 
                 {idx === 1 && (
-                  <div className="overflow-hidden rounded-[22px] border border-stone bg-alabaster shadow-editorial">
+                  <div className="overflow-hidden rounded-[22px] border border-divider bg-surface shadow-editorial">
                     <div className="relative h-[220px] w-full">
                       <Image
                         src={SYNTHETIC_PROFILES.clara.photo}
                         alt="Perfil sintético de Clara"
                         fill
                         sizes="(max-width: 520px) 90vw, 440px"
-                        className="object-cover object-top"
+                        className="object-cover object-[50%_24%]"
                       />
-                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#122F33]/90 px-2.5 py-1 text-[10.5px] font-semibold text-ivory">
-                        <Sparkles className="h-3 w-3 text-gold-light" />
+                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#122F33]/92 px-2.5 py-1 text-[10.5px] font-semibold text-ivory">
+                        <Sparkles className="h-3 w-3 text-gold" />
                         Interesses em comum
                       </span>
                     </div>
                     <div className="p-4">
-                      <p className="flex items-center gap-1.5 text-[16px] font-bold text-evergreen">
+                      <p className="flex items-center gap-1.5 text-[16px] font-extrabold text-ink">
                         <span>Clara, 27</span>
                         <BadgeCheck className="h-4 w-4 text-pine" />
                       </p>
@@ -969,10 +945,10 @@ function ScrollTellingMobile() {
                 )}
 
                 {idx === 2 && (
-                  <div className="rounded-[22px] border border-gold/35 bg-evergreen p-4 text-ivory shadow-editorial">
+                  <div className="rounded-[22px] border border-gold/35 bg-gradient-to-br from-pine-deep to-night p-4 text-ivory shadow-editorial">
                     <div className="flex items-center gap-3">
                       <div className="flex -space-x-2">
-                        <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-gold-light">
+                        <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-gold">
                           <Image
                             src={SYNTHETIC_PROFILES.rafael.photo}
                             alt="Rafael"
@@ -981,7 +957,7 @@ function ScrollTellingMobile() {
                             className="object-cover object-top"
                           />
                         </div>
-                        <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-gold-light">
+                        <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-gold">
                           <Image
                             src={SYNTHETIC_PROFILES.clara.photo}
                             alt="Clara"
@@ -992,10 +968,10 @@ function ScrollTellingMobile() {
                         </div>
                       </div>
                       <div>
-                        <p className="font-editorial text-[20px] leading-none text-gold-light">
+                        <p className="font-editorial text-[19px] font-semibold leading-none text-gold">
                           O interesse é mútuo!
                         </p>
-                        <p className="mt-0.5 text-[11px] text-ivory/75">
+                        <p className="mt-0.5 text-[11px] text-secondary-dark">
                           Conversa gratuita e protegida
                         </p>
                       </div>
@@ -1005,7 +981,7 @@ function ScrollTellingMobile() {
                         “A paz, Rafael! Vi que você também lê Chesterton. Qual
                         livro tem inspirado sua semana?”
                       </div>
-                      <div className="ml-6 rounded-2xl rounded-tr-sm bg-gold/22 px-3 py-2 text-[12.5px] leading-relaxed text-ivory">
+                      <div className="ml-6 rounded-2xl rounded-tr-sm bg-pine/70 px-3 py-2 text-[12.5px] leading-relaxed text-ivory">
                         “A paz, Clara! Estou relendo Ortodoxia. Nos vemos na
                         leitura orante de sábado?”
                       </div>
@@ -1015,22 +991,22 @@ function ScrollTellingMobile() {
 
                 {idx === 3 && (
                   <div className="space-y-2.5">
-                    <div className="rounded-2xl border border-stone bg-alabaster p-3.5">
+                    <div className="rounded-[20px] border border-divider bg-surface p-3.5">
                       <p className="text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
                         Evento · {SYNTHETIC_EVENTS[0].date}
                       </p>
-                      <p className="mt-1 font-editorial text-[19px] text-evergreen">
+                      <p className="mt-1 font-editorial text-[19px] font-semibold text-ink">
                         {SYNTHETIC_EVENTS[0].title}
                       </p>
                       <p className="text-[12px] text-muted">
                         {SYNTHETIC_EVENTS[0].venue}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-gold/35 bg-[#FFFDF8] p-3.5">
+                    <div className="rounded-[20px] border border-gold/40 bg-ivory-warm p-3.5">
                       <p className="text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
                         Mural de oração · Anônimo
                       </p>
-                      <p className="font-app-serif mt-1 text-[13px] italic text-graphite">
+                      <p className="font-editorial mt-1 text-[13px] italic text-ink">
                         “{SYNTHETIC_PRAYERS[0].text}”
                       </p>
                     </div>
@@ -1038,12 +1014,12 @@ function ScrollTellingMobile() {
                 )}
 
                 {idx === 4 && (
-                  <div className="rounded-2xl border border-evergreen/20 bg-evergreen px-4 py-4 text-ivory">
-                    <p className="font-editorial text-[21px] italic leading-snug text-gold-light">
+                  <div className="rounded-[20px] border border-pine-deep/20 bg-gradient-to-br from-pine-deep to-night px-4 py-4 text-ivory">
+                    <p className="font-editorial text-[19px] italic leading-snug text-gold">
                       “Amor com propósito, construído com cuidado antes de
                       qualquer pressa.”
                     </p>
-                    <p className="mt-2 text-[12px] text-ivory/75">
+                    <p className="mt-2 text-[12px] text-secondary-dark">
                       {ch.poeticNote}
                     </p>
                   </div>
@@ -1059,7 +1035,10 @@ function ScrollTellingMobile() {
 
 export function ScrollTellingSection() {
   return (
-    <section id="jornada" aria-label="Narrativa em cinco capítulos do Vocare">
+    <section
+      id="jornada"
+      aria-label={`Narrativa em cinco capítulos do ${ATRIO_BRAND.name}`}
+    >
       <ScrollTellingDesktop />
       <ScrollTellingMobile />
     </section>

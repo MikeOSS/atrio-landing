@@ -10,16 +10,17 @@ import {
   MessageCircle,
   User,
 } from "lucide-react";
-import { ensureGsapRegistered, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { APP_FEATURES, type AppFeatureId } from "@/data/vocare-content";
+import { ensureGsapRegistered, useGSAP } from "@/lib/gsap";
+import { ATRIO_BRAND } from "@/config/brand";
+import { APP_FEATURES, type AppFeatureId } from "@/data/atrio-content";
 import {
+  AtrioPhoneFrame,
   CommunityPhoneScreen,
   ConversationsPhoneScreen,
   DiscoverPhoneScreen,
   MatchesPhoneScreen,
   ProfilePhoneScreen,
-  VocarePhoneFrame,
-} from "@/components/app-preview/VocarePhoneScreens";
+} from "@/components/app-preview/AtrioPhoneScreens";
 
 const FEATURE_ICONS: Record<AppFeatureId, typeof Compass> = {
   descobrir: Compass,
@@ -47,15 +48,12 @@ function renderScreen(id: AppFeatureId) {
 export function AppShowcaseSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const screenWrapRef = useRef<HTMLDivElement>(null);
-
-  // Mobile horizontal peek carousel refs
   const carouselRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const activeFeature = APP_FEATURES[activeIndex];
 
-  // Smooth screen transition on desktop when switching feature
   useEffect(() => {
     const el = screenWrapRef.current;
     if (!el) return;
@@ -69,7 +67,7 @@ export function AppShowcaseSection() {
         opacity: 1,
         y: 0,
         scale: 1,
-        duration: 0.36,
+        duration: 0.34,
         ease: "power3.out",
         clearProps: "transform",
       }
@@ -79,7 +77,6 @@ export function AppShowcaseSection() {
     };
   }, [activeIndex]);
 
-  // Mobile peek carousel: real-time physical drag depth & active card tracking
   const updateCarouselDepth = useCallback(() => {
     const track = carouselRef.current;
     if (!track || window.innerWidth >= 1024) return;
@@ -160,7 +157,6 @@ export function AppShowcaseSection() {
     };
   }, [updateCarouselDepth]);
 
-  // Entrance choreography
   useGSAP(
     () => {
       const gsap = ensureGsapRegistered();
@@ -213,39 +209,32 @@ export function AppShowcaseSection() {
     <section
       id="aplicativo"
       ref={sectionRef}
-      className="paper-grain relative w-full overflow-x-clip border-t border-stone bg-parchment py-20 sm:py-24 lg:py-28"
+      className="paper-grain relative w-full overflow-x-clip border-t border-divider bg-ivory-warm py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
-        {/* Centered Editorial Header */}
-        <div
-          data-as-header
-          className="mx-auto max-w-[740px] text-center"
-        >
+        <div data-as-header className="mx-auto max-w-[740px] text-center">
           <p className="type-eyebrow text-gold-ink">
-            EXPLORE O APLICATIVO POR DENTRO
+            EXPLORE O {ATRIO_BRAND.name.toUpperCase()} POR DENTRO
           </p>
-          <h2 className="type-chapter mt-3 text-evergreen">
+          <h2 className="type-chapter mt-3 text-ink">
             Cada detalhe pensado para relações que{" "}
-            <span className="italic">respeitam o tempo.</span>
+            <span className="italic text-pine">respeitam o tempo.</span>
           </h2>
           <p className="type-body-editorial mt-3.5 text-balance text-muted">
-            Navegue pelas cinco áreas reais do aplicativo Vocare. Interaja
-            diretamente com as telas ilustrativas abaixo — todos os perfis,
-            mensagens e eventos exibidos são sintéticos.
+            Navegue pelas cinco áreas reais do aplicativo {ATRIO_BRAND.name}.
+            Interaja diretamente com as telas ilustrativas abaixo — todos os
+            perfis, mensagens e eventos exibidos são sintéticos.
           </p>
         </div>
 
-        {/* ================================================================ */}
-        {/* DESKTOP INTERACTIVE SHOWCASE (lg+)                               */}
-        {/* ================================================================ */}
+        {/* DESKTOP INTERACTIVE SHOWCASE (lg+) */}
         <div
           data-as-stage
           className="mt-14 hidden grid-cols-12 items-center gap-10 lg:grid xl:gap-12"
         >
-          {/* LEFT 5 COLS: Architectural Selector Rail */}
           <div
             role="tablist"
-            aria-label="Funcionalidades reais do Vocare"
+            aria-label={`Funcionalidades reais do ${ATRIO_BRAND.name}`}
             className="col-span-5 flex flex-col gap-2.5"
           >
             {APP_FEATURES.map((feat, idx) => {
@@ -256,30 +245,29 @@ export function AppShowcaseSection() {
                   key={feat.id}
                   type="button"
                   role="tab"
-                  id={`vocare-tab-${feat.id}`}
+                  id={`atrio-tab-${feat.id}`}
                   aria-selected={isActive}
-                  aria-controls={`vocare-panel-${feat.id}`}
+                  aria-controls={`atrio-panel-${feat.id}`}
                   onClick={() => setActiveIndex(idx)}
-                  className={`group relative overflow-hidden rounded-[20px] border text-left transition-all duration-300 ${
+                  className={`group relative overflow-hidden rounded-[22px] border text-left transition-all duration-250 ${
                     isActive
-                      ? "border-stone-strong bg-alabaster px-5 py-4.5 shadow-editorial"
-                      : "border-transparent bg-transparent px-5 py-3.5 hover:border-stone hover:bg-alabaster/60"
+                      ? "border-divider bg-surface px-5 py-4.5 shadow-editorial"
+                      : "border-transparent bg-transparent px-5 py-3.5 hover:border-divider hover:bg-surface/70"
                   }`}
                 >
-                  {/* Gold architectural active accent bar */}
                   <span
                     aria-hidden="true"
-                    className={`absolute bottom-3 left-0 top-3 w-[3px] rounded-r-full bg-gold transition-opacity duration-300 ${
+                    className={`absolute bottom-3 left-0 top-3 w-[3px] rounded-r-full bg-pine transition-opacity duration-250 ${
                       isActive ? "opacity-100" : "opacity-0"
                     }`}
                   />
 
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-xl transition-colors duration-250 ${
+                      className={`flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
                         isActive
-                          ? "bg-evergreen text-gold-light"
-                          : "bg-ivory text-muted group-hover:bg-olive-soft group-hover:text-evergreen"
+                          ? "bg-pine text-white"
+                          : "bg-muted-botanical text-muted group-hover:bg-pine-soft group-hover:text-pine-deep"
                       }`}
                     >
                       <Icon className="h-4.5 w-4.5" aria-hidden="true" />
@@ -288,31 +276,31 @@ export function AppShowcaseSection() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
                         <span
-                          className={`font-editorial text-[23px] font-medium leading-tight transition-colors ${
+                          className={`font-editorial text-[21px] font-semibold leading-tight transition-colors ${
                             isActive
-                              ? "text-evergreen"
-                              : "text-graphite-soft group-hover:text-evergreen"
+                              ? "text-ink"
+                              : "text-ink-soft group-hover:text-pine-deep"
                           }`}
                         >
                           {feat.tabLabel}
                         </span>
                         <span
-                          className={`text-[10.5px] font-semibold tracking-[0.12em] uppercase tabular-nums ${
+                          className={`text-[10.5px] font-bold tracking-[0.12em] uppercase tabular-nums ${
                             isActive ? "text-gold-ink" : "text-muted/65"
                           }`}
                         >
                           0{idx + 1}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[12.5px] text-muted">
+                      <p className="mt-0.5 text-[12px] font-medium text-muted">
                         {feat.eyebrow}
                       </p>
                     </div>
                   </div>
 
                   {isActive && (
-                    <div className="mt-3 border-t border-stone/70 pt-3">
-                      <p className="text-[13.5px] leading-[1.6] text-graphite-soft">
+                    <div className="mt-3 border-t border-divider pt-3">
+                      <p className="text-[13.5px] leading-[1.6] text-muted">
                         {feat.summary}
                       </p>
                     </div>
@@ -322,54 +310,37 @@ export function AppShowcaseSection() {
             })}
           </div>
 
-          {/* RIGHT 7 COLS: Arch-Framed Smartphone Studio Stage + Highlights */}
           <div
-            id={`vocare-panel-${activeFeature.id}`}
+            id={`atrio-panel-${activeFeature.id}`}
             role="tabpanel"
-            aria-labelledby={`vocare-tab-${activeFeature.id}`}
+            aria-labelledby={`atrio-tab-${activeFeature.id}`}
             className="col-span-7"
           >
-            <div className="relative overflow-hidden rounded-[32px] border border-stone bg-gradient-to-br from-ivory via-alabaster to-olive-soft/45 p-8 shadow-editorial xl:p-10">
-              {/* Subtle monumental lancet arch outline behind smartphone */}
-              <svg
+            <div className="relative overflow-hidden rounded-[30px] border border-divider bg-gradient-to-br from-ivory via-surface to-pine-soft/45 p-8 shadow-editorial xl:p-10">
+              {/* Soft liturgical gold halo behind smartphone */}
+              <div
                 aria-hidden="true"
-                viewBox="0 0 420 520"
-                fill="none"
-                className="pointer-events-none absolute left-1/2 top-6 h-[500px] w-[420px] -translate-x-1/2 opacity-40"
-              >
-                <path
-                  d="M 40 520 V 210 C 40 100, 128 28, 210 12 C 292 28, 380 100, 380 210 V 520"
-                  stroke="#C9A66B"
-                  strokeWidth="1.2"
-                />
-                <path
-                  d="M 74 520 V 216 C 74 124, 146 62, 210 46 C 274 62, 346 124, 346 216 V 520"
-                  stroke="#193D32"
-                  strokeOpacity="0.16"
-                  strokeWidth="1"
-                />
-              </svg>
+                className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/25"
+              />
 
               <div className="relative z-10 grid grid-cols-12 items-center gap-6">
-                {/* Smartphone Hardware */}
                 <div className="col-span-7 flex justify-center">
-                  <VocarePhoneFrame
+                  <AtrioPhoneFrame
                     activeTab={activeFeature.id}
                     onSelectTab={selectById}
                   >
                     <div ref={screenWrapRef} className="h-full w-full">
                       {renderScreen(activeFeature.id)}
                     </div>
-                  </VocarePhoneFrame>
+                  </AtrioPhoneFrame>
                 </div>
 
-                {/* Contextual Real-App Highlights */}
                 <div className="col-span-5 flex flex-col justify-between space-y-5">
                   <div>
                     <p className="type-eyebrow text-gold-ink">
                       {activeFeature.eyebrow}
                     </p>
-                    <h3 className="font-editorial mt-2 text-[28px] font-medium leading-[1.12] text-evergreen">
+                    <h3 className="font-editorial mt-2 text-[25px] font-semibold leading-[1.16] text-ink">
                       {activeFeature.title}
                     </h3>
                   </div>
@@ -378,12 +349,12 @@ export function AppShowcaseSection() {
                     {activeFeature.highlights.map((item, idx) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 rounded-2xl border border-stone/80 bg-alabaster/90 p-3"
+                        className="flex items-start gap-2.5 rounded-[18px] border border-divider bg-surface/95 p-3"
                       >
-                        <span className="mt-0.5 font-editorial text-[15px] font-semibold text-gold-ink tabular-nums">
+                        <span className="mt-0.5 font-editorial text-[14px] font-bold text-pine tabular-nums">
                           0{idx + 1}
                         </span>
-                        <p className="text-[12.5px] leading-[1.52] text-graphite-soft">
+                        <p className="text-[12.5px] leading-[1.52] text-ink-soft">
                           {item}
                         </p>
                       </li>
@@ -400,12 +371,8 @@ export function AppShowcaseSection() {
         </div>
       </div>
 
-      {/* ================================================================== */}
-      {/* MOBILE HORIZONTAL PEEK CAROUSEL (< lg) — LeadCare-Refined Physics  */}
-      {/* Centered main card, neighbor edges visible, drag depth & controls  */}
-      {/* ================================================================== */}
+      {/* MOBILE HORIZONTAL PEEK CAROUSEL (< lg) */}
       <div className="mt-8 lg:hidden">
-        {/* Quick Category Pills (intuitive navigation without relying only on swipe) */}
         <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto px-5 pb-2 sm:px-8">
           {APP_FEATURES.map((feat, idx) => {
             const Icon = FEATURE_ICONS[feat.id];
@@ -415,10 +382,10 @@ export function AppShowcaseSection() {
                 key={`mob-pill-${feat.id}`}
                 type="button"
                 onClick={() => scrollCarouselTo(idx)}
-                className={`inline-flex h-[40px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-colors ${
+                className={`inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-bold transition-colors ${
                   isActive
-                    ? "border-evergreen bg-evergreen text-ivory shadow-sm"
-                    : "border-stone-strong bg-alabaster text-graphite-soft"
+                    ? "border-pine bg-pine text-white shadow-sm"
+                    : "border-divider bg-surface text-ink-soft"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -428,12 +395,11 @@ export function AppShowcaseSection() {
           })}
         </div>
 
-        {/* Horizontal Snap Carousel with Visible Peeking Neighbor Edges */}
         <div
           ref={carouselRef}
           role="region"
           aria-roledescription="carousel"
-          aria-label="Funcionalidades do aplicativo Vocare"
+          aria-label={`Funcionalidades do aplicativo ${ATRIO_BRAND.name}`}
           className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 pt-2"
           style={{
             paddingInline: "calc(50% - min(40vw, 156px))",
@@ -449,34 +415,31 @@ export function AppShowcaseSection() {
               }}
               className="w-[80vw] max-w-[312px] shrink-0 snap-center will-change-transform"
             >
-              <article className="flex h-full flex-col overflow-hidden rounded-[28px] border border-stone-strong/80 bg-alabaster p-4 shadow-editorial">
-                <div className="flex items-center justify-between gap-2 pb-3">
-                  <div>
-                    <p className="type-eyebrow text-[10px] text-gold-ink">
-                      0{idx + 1} · {feat.tabLabel}
-                    </p>
-                    <h3 className="font-editorial mt-0.5 text-[22px] font-medium leading-[1.12] text-evergreen">
-                      {feat.title}
-                    </h3>
-                  </div>
+              <article className="flex h-full flex-col overflow-hidden rounded-[26px] border border-divider bg-surface p-4 shadow-editorial">
+                <div className="pb-3">
+                  <p className="type-eyebrow text-[10px] text-gold-ink">
+                    0{idx + 1} · {feat.tabLabel}
+                  </p>
+                  <h3 className="font-editorial mt-1 text-[20px] font-semibold leading-[1.16] text-ink">
+                    {feat.title}
+                  </h3>
                 </div>
 
-                {/* Centered Compact High-Fidelity Phone Mockup */}
                 <div className="flex justify-center py-1">
-                  <VocarePhoneFrame activeTab={feat.id} compact>
+                  <AtrioPhoneFrame activeTab={feat.id} compact>
                     {renderScreen(feat.id)}
-                  </VocarePhoneFrame>
+                  </AtrioPhoneFrame>
                 </div>
 
                 <p className="mt-3.5 text-[13px] leading-[1.58] text-muted">
                   {feat.summary}
                 </p>
 
-                <ul className="mt-3 space-y-1.5 border-t border-stone/75 pt-3">
+                <ul className="mt-3 space-y-1.5 border-t border-divider pt-3">
                   {feat.highlights.slice(0, 2).map((h) => (
                     <li
                       key={h}
-                      className="flex items-start gap-2 text-[12px] leading-[1.45] text-graphite-soft"
+                      className="flex items-start gap-2 text-[12px] leading-[1.45] text-ink-soft"
                     >
                       <span
                         aria-hidden="true"
@@ -491,14 +454,13 @@ export function AppShowcaseSection() {
           ))}
         </div>
 
-        {/* Discreet Progress Indicators + Explicit Previous / Next Controls */}
-        <div className="mx-auto mt-2 flex max-w-[324px] items-center justify-between px-4">
+        <div className="mx-auto mt-2 flex max-w-[312px] items-center justify-between px-4">
           <button
             type="button"
             onClick={() => scrollCarouselTo(activeIndex - 1)}
             disabled={activeIndex === 0}
             aria-label="Funcionalidade anterior"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-strong bg-alabaster text-evergreen transition-colors disabled:opacity-35"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-divider bg-surface text-ink transition-colors disabled:opacity-35"
           >
             <ChevronLeft className="h-4.5 w-4.5" aria-hidden="true" />
           </button>
@@ -522,7 +484,7 @@ export function AppShowcaseSection() {
                 >
                   <span
                     className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      active ? "w-6 bg-evergreen" : "w-1.5 bg-stone-strong"
+                      active ? "w-6 bg-pine" : "w-1.5 bg-divider"
                     }`}
                   />
                 </button>
@@ -535,7 +497,7 @@ export function AppShowcaseSection() {
             onClick={() => scrollCarouselTo(activeIndex + 1)}
             disabled={activeIndex === APP_FEATURES.length - 1}
             aria-label="Próxima funcionalidade"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-stone-strong bg-alabaster text-evergreen transition-colors disabled:opacity-35"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-divider bg-surface text-ink transition-colors disabled:opacity-35"
           >
             <ChevronRight className="h-4.5 w-4.5" aria-hidden="true" />
           </button>
