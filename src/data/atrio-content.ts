@@ -68,6 +68,7 @@ export const SCROLL_CHAPTERS: readonly ScrollChapter[] = [
 ] as const;
 
 export type AppFeatureId =
+  | "dashboard"
   | "descobrir"
   | "matches"
   | "conversas"
@@ -82,22 +83,47 @@ export interface AppFeatureItem {
   summary: string;
   highlights: readonly string[];
   screenCaption: string;
+  screenImage: string;
+  screenAlt: string;
+  secondaryScreenImage?: string;
+  secondaryScreenLabel?: string;
+  primaryScreenLabel?: string;
 }
 
 export const APP_FEATURES: readonly AppFeatureItem[] = [
+  {
+    id: "dashboard",
+    tabLabel: "Início",
+    eyebrow: "PAINEL DESCOBRIR",
+    title: "Seu ponto de partida sereno, claro e sem ruído.",
+    summary:
+      "Logo ao abrir o Átrio, você visualiza seu modo ativo, o raio de busca em Campinas, atalhos para filtros e favoritos e acesso direto à vida comunitária — sem feeds infinitos nem estímulos ansiosos.",
+    highlights: [
+      "Visão clara de modo (Namoro ou Amizade), raio e faixa etária escolhida",
+      "Mapa de região aproximada sem expor endereço ou coordenadas exatas",
+      "Acesso imediato a eventos, paróquias e mural de oração no mesmo lugar",
+    ],
+    screenCaption: "Captura real do aplicativo · Painel Inicial · Dados sintéticos",
+    screenImage: ATRIO_BRAND.assets.screens.dashboard,
+    screenAlt:
+      "Captura real do painel inicial Descobrir do aplicativo Átrio exibindo saudação, filtros, favoritos e mapa da região de Campinas com dados sintéticos",
+  },
   {
     id: "descobrir",
     tabLabel: "Descobrir",
     eyebrow: "DESCOBERTA COM INTENÇÃO",
     title: "Conheça pessoas pelo que realmente importa.",
     summary:
-      "Escolha entre Namoro (com identidade verificada) ou Amizade. Os cartões mostram afinidades explicáveis, bio, interesses em comum e ações claras — passar, curtir ou salvar nos favoritos.",
+      "Escolha entre Namoro (com identidade verificada) ou Amizade. Os cartões mostram afinidades explicáveis, afinidade comunitária compartilhada, bio e interesses com respeito ao seu ritmo.",
     highlights: [
-      "Afinidade transparente: interesses em comum ou mesmo objetivo",
-      "Proximidade aproximada e radar agregado sem expor coordenadas exatas",
-      "Denúncia e bloqueio acessíveis diretamente no cartão, sempre gratuitos",
+      "Afinidade transparente: interesses em comum e participação comunitária",
+      "Proximidade por faixas aproximadas e radar agregado sem expor localização exata",
+      "Selo de identidade verificada e controles de proteção sempre acessíveis",
     ],
-    screenCaption: "Cartão de descoberta · Modo Namoro · Dados sintéticos",
+    screenCaption: "Captura real do aplicativo · Tela Namoro · Dados sintéticos",
+    screenImage: ATRIO_BRAND.assets.screens.descobrir,
+    screenAlt:
+      "Captura real da tela de descoberta de perfis do aplicativo Átrio exibindo perfil sintético verificado com afinidade comunitária e interesses",
   },
   {
     id: "matches",
@@ -105,13 +131,16 @@ export const APP_FEATURES: readonly AppFeatureItem[] = [
     eyebrow: "INTERESSE MÚTUO",
     title: "Conexões organizadas por modalidade, sem pressão.",
     summary:
-      "Filtre vínculos entre Todos, Namoro e Amizade, visualize novas conexões em destaque e conte com sugestões respeitosas para iniciar conversas que realmente aproximam.",
+      "Filtre vínculos entre Todos, Namoro e Amizade, visualize conexões novas separadas das conversas já iniciadas e conte com ideias respeitosas para abrir o diálogo.",
     highlights: [
-      "Separação clara entre conexões novas e conversas já iniciadas",
+      "Separação clara entre conexões sem mensagens e conversas já iniciadas",
       "Sugestões de abertura sobre leituras, paróquia, santos e cotidiano",
       "Desfazer match, denunciar ou bloquear com confirmação explícita",
     ],
-    screenCaption: "Aba Matches · Filtros e sugestões · Dados sintéticos",
+    screenCaption: "Captura real do aplicativo · Aba Matches · Dados sintéticos",
+    screenImage: ATRIO_BRAND.assets.screens.matches,
+    screenAlt:
+      "Captura real da tela Matches do aplicativo Átrio exibindo filtros por modalidade, novas conexões e conversas já iniciadas com dados sintéticos",
   },
   {
     id: "conversas",
@@ -119,13 +148,19 @@ export const APP_FEATURES: readonly AppFeatureItem[] = [
     eyebrow: "DIÁLOGO AUTÊNTICO",
     title: "Um ambiente sereno para conhecer o outro com calma.",
     summary:
-      "Converse gratuitamente com seus matches, busque pelo nome nas conversas recentes e consulte o cartão público da conexão com clareza e privacidade preservada.",
+      "Converse gratuitamente com seus matches, busque pelo nome nas conversas recentes e troque mensagens com reações sutis e privacidade preservada.",
     highlights: [
       "Acesso gratuito à conversa para todos os vínculos mútuos",
-      "Informações da conversa e cartão público da conexão a um toque",
-      "Sem contadores ansiosos nem exposição de trechos sensíveis",
+      "Busca rápida por nome e identificação clara de modalidade e verificação",
+      "Chat leve com confirmação de leitura opcional e ferramentas de proteção",
     ],
-    screenCaption: "Aba Conversas · Chat protegido · Dados sintéticos",
+    screenCaption: "Captura real do aplicativo · Aba Conversas · Dados sintéticos",
+    screenImage: ATRIO_BRAND.assets.screens.conversas,
+    screenAlt:
+      "Captura real da lista de conversas do aplicativo Átrio exibindo conversas recentes com dados sintéticos",
+    primaryScreenLabel: "Lista",
+    secondaryScreenImage: ATRIO_BRAND.assets.screens.chat,
+    secondaryScreenLabel: "Chat aberto",
   },
   {
     id: "comunidade",
@@ -133,28 +168,34 @@ export const APP_FEATURES: readonly AppFeatureItem[] = [
     eyebrow: "VIDA EM COMUM",
     title: "Eventos, paróquias e oração — mesmo com perfil privado.",
     summary:
-      "Participe da agenda local de encontros, descubra paróquias e movimentos aprovados e reze no mural de intenções, com opção de publicação anônima e sem rankings.",
+      "Participe da agenda local de encontros, descubra paróquias e movimentos aprovados e reze no mural de intenções — tudo aberto inclusive para quem não publica o perfil na descoberta.",
     highlights: [
-      "Aberto mesmo para quem opta por não aparecer na descoberta",
-      "Inscrição em eventos com privacidade de presença por padrão",
-      "Mural de oração com opção anônima e gesto simples de «Rezei»",
+      "Aberto mesmo para quem opta por manter o perfil privado",
+      "Inscrição em eventos presenciais com privacidade de presença por padrão",
+      "Abas dedicadas para Eventos, Paróquias e Mural de Oração",
     ],
     screenCaption:
-      "Aba Comunidade · Eventos, Paróquias e Oração · Dados sintéticos",
+      "Captura real do aplicativo · Aba Comunidade · Dados sintéticos",
+    screenImage: ATRIO_BRAND.assets.screens.comunidade,
+    screenAlt:
+      "Captura real da aba Comunidade do aplicativo Átrio exibindo agenda de eventos paroquiais em Campinas com dados sintéticos",
   },
   {
     id: "perfil",
     tabLabel: "Perfil",
     eyebrow: "AUTONOMIA E CUIDADO",
-    title: "Controle total sobre visibilidade, pausa e dados.",
+    title: "Controle total sobre visibilidade, identidade e dados.",
     summary:
-      "Visualize exatamente como seu perfil aparece antes de publicar, ative o Modo discernimento quando quiser pausar o namoro e organize seu Encontro seguro salvo apenas no seu aparelho.",
+      "Acompanhe sua apresentação, visualize exatamente como seu perfil aparece antes de publicar, gerencie fotos revisadas e acesse controles de privacidade e verificação num só lugar.",
     highlights: [
-      "Prévia «Como apareço» e fotos sob revisão preventiva antes da publicação",
-      "Modo discernimento para pausar o namoro preservando a vida comunitária",
-      "Exportação e exclusão de conta gratuitas e direitos LGPD centralizados",
+      "Prévia «Como apareço» e fotos revisadas preventivamente antes da publicação",
+      "Visão rápida de privacidade, verificação de identidade e descoberta",
+      "Controles completos de pausa, exportação e direitos LGPD centralizados",
     ],
-    screenCaption: "Aba Perfil · Segurança e LGPD · Dados sintéticos",
+    screenCaption: "Captura real do aplicativo · Aba Perfil · Dados sintéticos",
+    screenImage: ATRIO_BRAND.assets.screens.perfil,
+    screenAlt:
+      "Captura real da aba Perfil do aplicativo Átrio exibindo apresentação, interesses, atalhos de fotos e visão rápida de privacidade e identidade com dados sintéticos",
   },
 ] as const;
 

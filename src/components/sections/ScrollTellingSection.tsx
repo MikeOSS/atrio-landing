@@ -8,12 +8,11 @@ import {
   Church,
   Heart,
   HeartHandshake,
-  KeyRound,
-  MapPin,
   Sparkles,
 } from "lucide-react";
 import { ensureGsapRegistered, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { AtrioSymbol } from "@/components/brand/AtrioBrand";
+import { RealisticPhoneMockup } from "@/components/app-preview/RealisticPhoneMockup";
 import { ATRIO_BRAND } from "@/config/brand";
 import {
   SCROLL_CHAPTERS,
@@ -48,9 +47,9 @@ function ScrollTellingDesktop() {
         setStageScale(1);
         return;
       }
-      const nominal = 470;
-      const available = vh - 320;
-      const next = Math.min(1, Math.max(0.74, available / nominal));
+      const nominal = 496;
+      const available = vh - 310;
+      const next = Math.min(1, Math.max(0.72, available / nominal));
       setStageScale(Number(next.toFixed(3)));
     };
     computeScale();
@@ -103,9 +102,7 @@ function ScrollTellingDesktop() {
         const screenDiscover = stage.querySelector("[data-st-screen-discover]");
         const screenMatch = stage.querySelector("[data-st-screen-match]");
         const screenChat = stage.querySelector("[data-st-screen-chat]");
-        const chatMsg1 = stage.querySelector("[data-st-msg='1']");
-        const chatMsg2 = stage.querySelector("[data-st-msg='2']");
-        const chatMsg3 = stage.querySelector("[data-st-msg='3']");
+        const screenComm = stage.querySelector("[data-st-screen-comm]");
         const satLeft = stage.querySelector("[data-st-sat-left]");
         const satRight = stage.querySelector("[data-st-sat-right]");
         const matchAura = stage.querySelector("[data-st-match-aura]");
@@ -117,9 +114,9 @@ function ScrollTellingDesktop() {
         gsap.set(ch1, { opacity: 1, y: 0, scale: 1 });
         gsap.set(phoneShell, { opacity: 0, y: 54, scale: 0.9, x: 0 });
         gsap.set(screenDiscover, { opacity: 1 });
-        gsap.set(screenMatch, { opacity: 0, scale: 0.92 });
-        gsap.set(screenChat, { opacity: 0, y: 12 });
-        gsap.set([chatMsg1, chatMsg2, chatMsg3], { opacity: 0, y: 14 });
+        gsap.set(screenMatch, { opacity: 0, scale: 0.94 });
+        gsap.set(screenChat, { opacity: 0, scale: 1.02 });
+        gsap.set(screenComm, { opacity: 0, scale: 1.02 });
         gsap.set(satLeft, { opacity: 0, x: 36, scale: 0.94 });
         gsap.set(satRight, { opacity: 0, x: -36, scale: 0.94 });
         gsap.set(matchAura, { opacity: 0, scale: 0.72 });
@@ -162,7 +159,7 @@ function ScrollTellingDesktop() {
               }
 
               let idx = 0;
-              if (p >= 0.85) idx = 4;
+              if (p >= 0.835) idx = 4;
               else if (p >= 0.63) idx = 3;
               else if (p >= 0.39) idx = 2;
               else if (p >= 0.17) idx = 1;
@@ -199,7 +196,7 @@ function ScrollTellingDesktop() {
             2.38
           );
 
-        // ACT II -> III
+        // ACT II -> III (Real Descobrir -> Poetic Match Beat -> Real Chat Capture)
         tl.to([satLeft, satRight], { opacity: 0, y: -14, duration: 0.55 }, 3.7)
           .to(screenDiscover, { opacity: 0, duration: 0.45 }, 3.85)
           .to(
@@ -209,22 +206,29 @@ function ScrollTellingDesktop() {
           )
           .to(
             screenMatch,
-            { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.2)" },
+            { opacity: 1, scale: 1, duration: 0.52, ease: "back.out(1.2)" },
             4.0
           )
-          .to(matchAura, { opacity: 0, scale: 1.15, duration: 0.5 }, 4.85)
-          .to(screenMatch, { opacity: 0, y: -10, duration: 0.4 }, 4.9)
-          .to(screenChat, { opacity: 1, y: 0, duration: 0.45 }, 5.05)
-          .to(chatMsg1, { opacity: 1, y: 0, duration: 0.36 }, 5.2)
-          .to(chatMsg2, { opacity: 1, y: 0, duration: 0.36 }, 5.48)
-          .to(chatMsg3, { opacity: 1, y: 0, duration: 0.36 }, 5.75);
+          .to(matchAura, { opacity: 0, scale: 1.15, duration: 0.48 }, 4.8)
+          .to(screenMatch, { opacity: 0, duration: 0.4 }, 4.85)
+          .to(
+            screenChat,
+            { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" },
+            4.98
+          );
 
-        // ACT III -> IV
+        // ACT III -> IV (Phone glides left & cross-fades to real Comunidade capture)
         tl.to(
           phoneShell,
-          { x: -248, scale: 0.93, duration: 0.95, ease: "power3.inOut" },
+          { x: -248, scale: 0.95, duration: 0.95, ease: "power3.inOut" },
           6.2
         )
+          .to(screenChat, { opacity: 0, duration: 0.45 }, 6.32)
+          .to(
+            screenComm,
+            { opacity: 1, scale: 1, duration: 0.52, ease: "power2.out" },
+            6.45
+          )
           .to(
             commPanel,
             { opacity: 1, x: 0, duration: 0.78, ease: "power3.out" },
@@ -243,14 +247,14 @@ function ScrollTellingDesktop() {
             6.62
           );
 
-        // ACT IV -> V (Night Petrol veil finishes BEFORE Chapter V text turns ivory at p=0.85)
-        tl.to(phoneShell, { opacity: 0, x: -300, scale: 0.88, duration: 0.55 }, 7.85)
-          .to(commPanel, { opacity: 0, x: 40, duration: 0.55 }, 7.85)
-          .to(darkVeil, { opacity: 1, duration: 0.55, ease: "power2.out" }, 7.9)
+        // ACT IV -> V (Night Petrol veil begins cleanly right before Chapter V text turns ivory at p=0.835)
+        tl.to(phoneShell, { opacity: 0, x: -300, scale: 0.88, duration: 0.45 }, 8.0)
+          .to(commPanel, { opacity: 0, x: 40, duration: 0.45 }, 8.0)
+          .to(darkVeil, { opacity: 1, duration: 0.45, ease: "power2.out" }, 8.1)
           .to(
             ch5,
             { opacity: 1, y: 0, scale: 1, duration: 0.78, ease: "power3.out" },
-            8.45
+            8.5
           );
       });
 
@@ -427,7 +431,7 @@ function ScrollTellingDesktop() {
           >
             <div
               ref={stageRef}
-              className="relative mx-auto flex h-[456px] w-full items-center justify-center"
+              className="relative mx-auto flex h-[480px] w-full items-center justify-center"
             >
               {/* LAYER 1 — CAPÍTULO I: O CHAMADO (Official Logo 05 Medallion) */}
               <div
@@ -528,7 +532,7 @@ function ScrollTellingDesktop() {
                 </p>
               </div>
 
-              {/* CENTRAL PROTAGONIST SMARTPHONE */}
+              {/* CENTRAL PROTAGONIST SMARTPHONE — Real 3x Retina Flutter Captures */}
               <div
                 data-st-phone
                 className="relative z-30 will-change-transform"
@@ -543,162 +547,92 @@ function ScrollTellingDesktop() {
                   }}
                 />
 
-                <div className="shadow-device relative flex h-[446px] w-[244px] flex-col rounded-[38px] border border-gold/30 bg-gradient-to-b from-[#1D3E48] via-[#0F2833] to-[#08171F] p-[7px]">
-                  <div className="relative flex h-full w-full flex-col overflow-hidden rounded-[31px] bg-[#FFFCF6] text-[#122F33]">
-                    <div className="flex shrink-0 items-center justify-between bg-[#F7F5EB] px-4 pb-1 pt-2 text-[9.5px] font-semibold text-[#122F33] tabular-nums">
-                      <span>9:41</span>
-                      <span className="h-3.5 w-14 rounded-full bg-[#122F33]" />
-                      <span className="text-[8.5px] text-[#4D6268]">5G</span>
-                    </div>
-
-                    <div className="relative min-h-0 flex-1 overflow-hidden">
-                      {/* SUB-SCREEN A: DESCOBRIR */}
-                      <div
-                        data-st-screen-discover
-                        className="absolute inset-0 flex flex-col p-2.5"
-                      >
-                        <div className="mb-1.5 flex items-center justify-between px-0.5">
-                          <span className="text-[12px] font-extrabold text-[#122F33]">
-                            Namoro
-                          </span>
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-white px-2 py-0.5 text-[9px] font-bold text-[#096451] ring-1 ring-[#D9E3DA]">
-                            <MapPin className="h-2.5 w-2.5" />
-                            Campinas
-                          </span>
-                        </div>
-                        <div className="relative flex flex-1 flex-col overflow-hidden rounded-[18px] border border-[#D9E3DA] bg-white">
-                          <div className="relative h-[58%] w-full">
-                            <Image
-                              src={SYNTHETIC_PROFILES.clara.photo}
-                              alt="Perfil sintético de Clara"
-                              fill
-                              sizes="240px"
-                              className="object-cover object-[50%_24%]"
-                            />
-                            <span className="absolute bottom-2 left-2 rounded-full bg-[#122F33]/90 px-2 py-0.5 text-[8.5px] font-semibold text-[#FFFCF6]">
-                              Interesses em comum
-                            </span>
-                          </div>
-                          <div className="p-2.5">
-                            <p className="flex items-center gap-1 text-[13.5px] font-extrabold text-[#122F33]">
-                              <span>Clara, 27</span>
-                              <BadgeCheck className="h-3.5 w-3.5 text-[#096451]" />
-                            </p>
-                            <p className="mt-1 line-clamp-2 text-[10px] leading-[1.4] text-[#4D6268]">
-                              {SYNTHETIC_PROFILES.clara.bio}
-                            </p>
-                            <div className="mt-2 flex flex-wrap gap-1">
-                              {["Leitura", "Música sacra", "Café"].map((t) => (
-                                <span
-                                  key={t}
-                                  className="rounded-full bg-[#F0F3EC] px-2 py-0.5 text-[8.5px] font-bold text-[#122F33]"
-                                >
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* SUB-SCREEN B: MATCH CELEBRATION (Terracotta + Gold + Pine Deep) */}
-                      <div
-                        data-st-screen-match
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#073D36] to-[#0B202A] px-4 text-center text-ivory"
-                      >
-                        <div className="relative flex items-center justify-center">
-                          <div className="relative -mr-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold">
-                            <Image
-                              src={SYNTHETIC_PROFILES.rafael.photo}
-                              alt="Rafael"
-                              fill
-                              sizes="64px"
-                              className="object-cover object-top"
-                            />
-                          </div>
-                          <div className="relative -ml-3 h-16 w-16 overflow-hidden rounded-full ring-2 ring-gold">
-                            <Image
-                              src={SYNTHETIC_PROFILES.clara.photo}
-                              alt="Clara"
-                              fill
-                              sizes="64px"
-                              className="object-cover object-top"
-                            />
-                          </div>
-                          <span className="absolute flex h-8 w-8 items-center justify-center rounded-full bg-terracotta text-ivory shadow-lg">
-                            <Heart className="h-4 w-4 fill-current" />
-                          </span>
-                        </div>
-                        <p className="type-eyebrow mt-5 text-gold">
-                          NOVA CONEXÃO
-                        </p>
-                        <p className="font-editorial mt-1.5 text-[23px] font-semibold leading-tight text-ivory">
-                          O interesse é mútuo!
-                        </p>
-                        <p className="mt-2 text-[10.5px] leading-relaxed text-secondary-dark">
-                          Vocês compartilham valores e objetivos. Comece uma
-                          conversa no seu ritmo.
-                        </p>
-                      </div>
-
-                      {/* SUB-SCREEN C: PROGRESSIVE CHAT */}
-                      <div
-                        data-st-screen-chat
-                        className="absolute inset-0 flex flex-col bg-[#FFFCF6]"
-                      >
-                        <div className="flex items-center gap-2 border-b border-[#D9E3DA] bg-[#F7F5EB] px-3 py-2">
-                          <div className="relative h-7 w-7 overflow-hidden rounded-full">
-                            <Image
-                              src={SYNTHETIC_PROFILES.clara.photo}
-                              alt="Clara"
-                              fill
-                              sizes="32px"
-                              className="object-cover object-top"
-                            />
-                          </div>
-                          <div>
-                            <p className="text-[11px] font-bold text-[#122F33]">
-                              Clara
-                            </p>
-                            <p className="text-[8.5px] font-semibold text-[#096451]">
-                              Namoro · Identidade verificada
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-1 flex-col justify-center gap-2.5 px-2.5 py-3">
-                          <div
-                            data-st-msg="1"
-                            className="max-w-[86%] self-start rounded-[14px] rounded-tl-[4px] border border-[#D9E3DA] bg-white px-2.5 py-2 text-[10.5px] leading-[1.42] text-[#122F33]"
-                          >
-                            A paz, Rafael! Vi que você também lê Chesterton.
-                            Qual livro tem inspirado sua semana?
-                          </div>
-                          <div
-                            data-st-msg="2"
-                            className="max-w-[86%] self-end rounded-[14px] rounded-tr-[4px] bg-[#096451] px-2.5 py-2 text-[10.5px] leading-[1.42] text-white"
-                          >
-                            A paz, Clara! Estou relendo Ortodoxia. Você vai ao
-                            Café &amp; Leitura na Santa Cruz sábado?
-                          </div>
-                          <div
-                            data-st-msg="3"
-                            className="max-w-[86%] self-start rounded-[14px] rounded-tl-[4px] border border-[#D9E3DA] bg-white px-2.5 py-2 text-[10.5px] leading-[1.42] text-[#122F33]"
-                          >
-                            Vou sim! Nos encontramos lá depois da Missa.
-                          </div>
-                        </div>
-
-                        <div className="border-t border-[#D9E3DA] bg-white px-2.5 py-2">
-                          <div className="flex items-center justify-between rounded-full border border-[#D9E3DA] bg-[#F7F5EB] px-2.5 py-1 text-[9.5px] text-[#4D6268]">
-                            <span>Conversa gratuita e protegida</span>
-                            <KeyRound className="h-3 w-3 text-[#096451]" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                <RealisticPhoneMockup size="stage" surface="light">
+                  {/* SUB-SCREEN A: REAL FLUTTER DESCOBRIR CAPTURE */}
+                  <div
+                    data-st-screen-discover
+                    className="absolute inset-0 bg-[#FFFCF6]"
+                  >
+                    <Image
+                      src={ATRIO_BRAND.assets.screens.descobrir}
+                      alt="Captura real da tela de descoberta de perfis do aplicativo Átrio com dados sintéticos"
+                      fill
+                      sizes="260px"
+                      quality={95}
+                      className="object-cover object-top"
+                    />
                   </div>
-                </div>
+
+                  {/* SUB-SCREEN B: SERENE MATCH TRANSITION BEAT */}
+                  <div
+                    data-st-screen-match
+                    className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#073D36] to-[#0B202A] px-4 text-center text-ivory"
+                  >
+                    <div className="relative flex items-center justify-center">
+                      <div className="relative -mr-3 h-14 w-14 overflow-hidden rounded-full ring-2 ring-gold">
+                        <Image
+                          src={SYNTHETIC_PROFILES.rafael.photo}
+                          alt="Rafael"
+                          fill
+                          sizes="64px"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                      <div className="relative -ml-3 h-14 w-14 overflow-hidden rounded-full ring-2 ring-gold">
+                        <Image
+                          src={SYNTHETIC_PROFILES.clara.photo}
+                          alt="Clara"
+                          fill
+                          sizes="64px"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                      <span className="absolute flex h-7 w-7 items-center justify-center rounded-full bg-terracotta text-ivory shadow-lg">
+                        <Heart className="h-3.5 w-3.5 fill-current" />
+                      </span>
+                    </div>
+                    <p className="type-eyebrow mt-5 text-gold">
+                      NOVA CONEXÃO
+                    </p>
+                    <p className="font-editorial mt-1.5 text-[21px] font-semibold leading-tight text-ivory">
+                      O interesse é mútuo!
+                    </p>
+                    <p className="mt-2 text-[10px] leading-relaxed text-secondary-dark">
+                      Vocês compartilham valores e objetivos. Comece uma
+                      conversa no seu ritmo.
+                    </p>
+                  </div>
+
+                  {/* SUB-SCREEN C: REAL FLUTTER CHAT CAPTURE */}
+                  <div
+                    data-st-screen-chat
+                    className="absolute inset-0 bg-[#FFFCF6]"
+                  >
+                    <Image
+                      src={ATRIO_BRAND.assets.screens.chat}
+                      alt="Captura real da tela de conversa do aplicativo Átrio entre perfis sintéticos"
+                      fill
+                      sizes="260px"
+                      quality={95}
+                      className="object-cover object-top"
+                    />
+                  </div>
+
+                  {/* SUB-SCREEN D: REAL FLUTTER COMUNIDADE CAPTURE */}
+                  <div
+                    data-st-screen-comm
+                    className="absolute inset-0 bg-[#FFFCF6]"
+                  >
+                    <Image
+                      src={ATRIO_BRAND.assets.screens.comunidade}
+                      alt="Captura real da tela Comunidade do aplicativo Átrio exibindo agenda de eventos paroquiais sintéticos"
+                      fill
+                      sizes="260px"
+                      quality={95}
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </RealisticPhoneMockup>
               </div>
 
               {/* LAYER 4 — CAPÍTULO IV: COMUNIDADE CONECTADA */}
@@ -975,98 +909,44 @@ function ScrollTellingMobile() {
                 )}
 
                 {idx === 1 && (
-                  <div className="overflow-hidden rounded-[22px] border border-divider bg-surface shadow-editorial">
-                    <div className="relative h-[220px] w-full">
-                      <Image
-                        src={SYNTHETIC_PROFILES.clara.photo}
-                        alt="Perfil sintético de Clara"
-                        fill
-                        sizes="(max-width: 520px) 90vw, 440px"
-                        className="object-cover object-[50%_24%]"
-                      />
-                      <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#122F33]/92 px-2.5 py-1 text-[10.5px] font-semibold text-ivory">
-                        <Sparkles className="h-3 w-3 text-gold" />
-                        Interesses em comum
-                      </span>
-                    </div>
-                    <div className="p-4">
-                      <p className="flex items-center gap-1.5 text-[16px] font-extrabold text-ink">
-                        <span>Clara, 27</span>
-                        <BadgeCheck className="h-4 w-4 text-pine" />
-                      </p>
-                      <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-                        {SYNTHETIC_PROFILES.clara.bio}
-                      </p>
-                    </div>
+                  <div className="flex flex-col items-center rounded-[24px] border border-divider bg-gradient-to-b from-ivory-warm to-surface px-4 py-5 shadow-editorial">
+                    <RealisticPhoneMockup
+                      src={ATRIO_BRAND.assets.screens.descobrir}
+                      alt="Captura real da tela de descoberta de perfis do aplicativo Átrio com dados sintéticos"
+                      size="carousel"
+                      surface="light"
+                    />
+                    <p className="mt-3 text-center text-[11px] font-medium text-muted">
+                      Tela real de descoberta · Dados sintéticos
+                    </p>
                   </div>
                 )}
 
                 {idx === 2 && (
-                  <div className="rounded-[22px] border border-gold/35 bg-gradient-to-br from-pine-deep to-night p-4 text-ivory shadow-editorial">
-                    <div className="flex items-center gap-3">
-                      <div className="flex -space-x-2">
-                        <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-gold">
-                          <Image
-                            src={SYNTHETIC_PROFILES.rafael.photo}
-                            alt="Rafael"
-                            fill
-                            sizes="48px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                        <div className="relative h-10 w-10 overflow-hidden rounded-full ring-2 ring-gold">
-                          <Image
-                            src={SYNTHETIC_PROFILES.clara.photo}
-                            alt="Clara"
-                            fill
-                            sizes="48px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <p className="font-editorial text-[19px] font-semibold leading-none text-gold">
-                          O interesse é mútuo!
-                        </p>
-                        <p className="mt-0.5 text-[11px] text-secondary-dark">
-                          Conversa gratuita e protegida
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-3.5 space-y-2">
-                      <div className="rounded-2xl rounded-tl-sm bg-ivory/10 px-3 py-2 text-[12.5px] leading-relaxed text-ivory/95">
-                        “A paz, Rafael! Vi que você também lê Chesterton. Qual
-                        livro tem inspirado sua semana?”
-                      </div>
-                      <div className="ml-6 rounded-2xl rounded-tr-sm bg-pine/70 px-3 py-2 text-[12.5px] leading-relaxed text-ivory">
-                        “A paz, Clara! Estou relendo Ortodoxia. Nos vemos na
-                        leitura orante de sábado?”
-                      </div>
-                    </div>
+                  <div className="flex flex-col items-center rounded-[24px] border border-divider bg-gradient-to-b from-ivory-warm to-surface px-4 py-5 shadow-editorial">
+                    <RealisticPhoneMockup
+                      src={ATRIO_BRAND.assets.screens.chat}
+                      alt="Captura real da tela de conversa do aplicativo Átrio entre perfis sintéticos"
+                      size="carousel"
+                      surface="light"
+                    />
+                    <p className="mt-3 text-center text-[11px] font-medium text-muted">
+                      Conversa real no aplicativo · Dados sintéticos
+                    </p>
                   </div>
                 )}
 
                 {idx === 3 && (
-                  <div className="space-y-2.5">
-                    <div className="rounded-[20px] border border-divider bg-surface p-3.5">
-                      <p className="text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
-                        Evento · {SYNTHETIC_EVENTS[0].date}
-                      </p>
-                      <p className="mt-1 font-editorial text-[19px] font-semibold text-ink">
-                        {SYNTHETIC_EVENTS[0].title}
-                      </p>
-                      <p className="text-[12px] text-muted">
-                        {SYNTHETIC_EVENTS[0].venue}
-                      </p>
-                    </div>
-                    <div className="rounded-[20px] border border-gold/40 bg-ivory-warm p-3.5">
-                      <p className="text-[10.5px] font-bold tracking-[0.08em] text-gold-ink uppercase">
-                        Mural de oração · Anônimo
-                      </p>
-                      <p className="font-editorial mt-1 text-[13px] italic text-ink">
-                        “{SYNTHETIC_PRAYERS[0].text}”
-                      </p>
-                    </div>
+                  <div className="flex flex-col items-center rounded-[24px] border border-divider bg-gradient-to-b from-ivory-warm to-surface px-4 py-5 shadow-editorial">
+                    <RealisticPhoneMockup
+                      src={ATRIO_BRAND.assets.screens.comunidade}
+                      alt="Captura real da aba Comunidade do aplicativo Átrio com eventos sintéticos"
+                      size="carousel"
+                      surface="light"
+                    />
+                    <p className="mt-3 text-center text-[11px] font-medium text-muted">
+                      Agenda real da comunidade · Dados sintéticos
+                    </p>
                   </div>
                 )}
 

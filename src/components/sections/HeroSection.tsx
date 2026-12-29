@@ -6,14 +6,13 @@ import {
   ArrowDown,
   ArrowRight,
   Church,
-  Compass,
   Heart,
   KeyRound,
   MessageCircle,
-  User,
 } from "lucide-react";
 import { ensureGsapRegistered, useGSAP } from "@/lib/gsap";
 import { GoldenLightCanvas } from "@/components/motion/GoldenLightCanvas";
+import { RealisticPhoneMockup } from "@/components/app-preview/RealisticPhoneMockup";
 import { ATRIO_BRAND } from "@/config/brand";
 
 const HEADLINE_WORDS_LINE_1 = ["O", "amor", "também"] as const;
@@ -62,120 +61,19 @@ const FLOATING_BADGES = [
   },
 ] as const;
 
-const PHONE_NAV_ICONS = [
-  { label: "Descobrir", icon: Compass, active: true },
-  { label: "Matches", icon: Heart, active: false },
-  { label: "Conversas", icon: MessageCircle, active: false },
-  { label: "Comunidade", icon: Church, active: false },
-  { label: "Perfil", icon: User, active: false },
-] as const;
-
 /**
- * Tilted 3D smartphone displaying the real Flutter dashboard golden capture
- * (`/images/app-dashboard-light.png`) with realistic bezel & bottom navigation.
+ * Tilted 3D smartphone displaying the authentic 3x Retina Flutter Dashboard capture
+ * (`/images/screens/dashboard.webp`) inside our industrial-grade hardware frame.
  */
 function HeroDashboardPhone({ compact = false }: { compact?: boolean }) {
   return (
-    <div
-      className={`relative select-none rounded-[36px] border border-gold/35 bg-gradient-to-b from-[#1D3E48] via-[#0F2833] to-[#08171F] shadow-[0_34px_76px_-16px_rgba(7,20,26,0.72),0_12px_28px_-10px_rgba(7,61,54,0.45),inset_0_1px_0_rgba(255,252,246,0.28)] ${
-        compact
-          ? "w-[132px] rounded-[24px] p-[4px] min-[360px]:w-[152px] min-[360px]:rounded-[26px] min-[360px]:p-[4.5px] min-[390px]:w-[168px]"
-          : "w-[224px] p-[6.5px] xl:w-[238px]"
-      }`}
-    >
-      {/* Inner OLED Display */}
-      <div
-        className={`relative flex flex-col overflow-hidden bg-[#FFFCF6] ${
-          compact ? "rounded-[21px]" : "rounded-[29px]"
-        }`}
-      >
-        {/* Subtle studio diagonal glass specular reflection */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-20"
-          style={{
-            background:
-              "linear-gradient(126deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.03) 26%, transparent 52%)",
-          }}
-        />
-
-        {/* Realistic Status Bar + Dynamic Island */}
-        <div
-          className={`flex shrink-0 items-center justify-between bg-[#F7F5EB] font-semibold text-[#122F33] tabular-nums ${
-            compact
-              ? "px-2.5 pb-0.5 pt-1 text-[7px]"
-              : "px-4 pb-1 pt-2 text-[9px]"
-          }`}
-        >
-          <span>9:41</span>
-          <span
-            aria-hidden="true"
-            className={`rounded-full bg-[#122F33] ${
-              compact ? "h-2.5 w-10" : "h-3.5 w-14"
-            }`}
-          />
-          <span className="text-[#4D6268]">5G</span>
-        </div>
-
-        {/* Authentic Flutter Golden Capture of the Átrio Discover Dashboard */}
-        <div
-          className={`relative w-full overflow-hidden bg-[#F7F5EB] ${
-            compact ? "aspect-[9/16.4]" : "aspect-[9/16.6]"
-          }`}
-        >
-          <Image
-            src={ATRIO_BRAND.assets.dashboardLight}
-            alt={`Painel Descobrir do aplicativo ${ATRIO_BRAND.name} com dados sintéticos`}
-            fill
-            priority
-            sizes={compact ? "180px" : "260px"}
-            quality={90}
-            className="object-cover object-top"
-          />
-        </div>
-
-        {/* Authentic 5-Destination Bottom Navigation Rail */}
-        <div
-          className={`flex shrink-0 items-center justify-between border-t border-[#D9E3DA] bg-[#FFFCF6] ${
-            compact ? "px-1.5 py-1" : "px-2 pb-2 pt-1.5"
-          }`}
-        >
-          {PHONE_NAV_ICONS.map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <div
-                key={tab.label}
-                className="flex flex-1 flex-col items-center gap-0.5"
-              >
-                <span
-                  className={`flex items-center justify-center rounded-full ${
-                    compact ? "h-3.5 w-5" : "h-5 w-8"
-                  } ${
-                    tab.active
-                      ? "bg-[#D9EFE9] text-[#096451]"
-                      : "text-[#4D6268]"
-                  }`}
-                >
-                  <Icon
-                    className={compact ? "h-2.5 w-2.5" : "h-3 w-3"}
-                    aria-hidden="true"
-                  />
-                </span>
-                {!compact && (
-                  <span
-                    className={`text-[7.5px] font-bold tracking-[-0.01em] ${
-                      tab.active ? "text-[#096451]" : "text-[#4D6268]"
-                    }`}
-                  >
-                    {tab.label}
-                  </span>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+    <RealisticPhoneMockup
+      src={ATRIO_BRAND.assets.screens.dashboard}
+      alt={`Captura real do painel Descobrir do aplicativo ${ATRIO_BRAND.name} com dados sintéticos`}
+      size={compact ? "hero-mobile" : "hero-desktop"}
+      surface="dark"
+      priority
+    />
   );
 }
 

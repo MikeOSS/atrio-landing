@@ -22,9 +22,18 @@ export const ATRIO_BRAND = {
     logoCutout: "/brand/atrio-logo-05-cutout.png",
     /** Pixel-exact dark-surface Logo 05 cutout (Liturgical Gold halo + Ivory doves + Mint-Pine olive branch + Terracotta berry) */
     logoDarkCutout: "/brand/atrio-logo-05-dark.png",
-    /** Authentic Flutter golden dashboard captures */
-    dashboardLight: "/images/app-dashboard-light.png",
+    /** Authentic 3x Retina Flutter captures (1170x2532, synthetic data) */
+    dashboardLight: "/images/screens/dashboard.webp",
     dashboardDark: "/images/app-dashboard-dark.png",
+    screens: {
+      dashboard: "/images/screens/dashboard.webp",
+      descobrir: "/images/screens/descobrir.webp",
+      matches: "/images/screens/matches.webp",
+      conversas: "/images/screens/conversas.webp",
+      chat: "/images/screens/chat.webp",
+      comunidade: "/images/screens/comunidade.webp",
+      perfil: "/images/screens/perfil.webp",
+    },
   },
   palette: {
     pine: "#096451",

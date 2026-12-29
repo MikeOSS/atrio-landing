@@ -1,28 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   ChevronLeft,
   ChevronRight,
   Church,
   Compass,
   Heart,
+  LayoutDashboard,
   MessageCircle,
   User,
 } from "lucide-react";
 import { ensureGsapRegistered, useGSAP } from "@/lib/gsap";
 import { ATRIO_BRAND } from "@/config/brand";
 import { APP_FEATURES, type AppFeatureId } from "@/data/atrio-content";
-import {
-  AtrioPhoneFrame,
-  CommunityPhoneScreen,
-  ConversationsPhoneScreen,
-  DiscoverPhoneScreen,
-  MatchesPhoneScreen,
-  ProfilePhoneScreen,
-} from "@/components/app-preview/AtrioPhoneScreens";
+import { RealisticPhoneMockup } from "@/components/app-preview/RealisticPhoneMockup";
 
 const FEATURE_ICONS: Record<AppFeatureId, typeof Compass> = {
+  dashboard: LayoutDashboard,
   descobrir: Compass,
   matches: Heart,
   conversas: MessageCircle,
@@ -30,20 +26,14 @@ const FEATURE_ICONS: Record<AppFeatureId, typeof Compass> = {
   perfil: User,
 };
 
-function renderScreen(id: AppFeatureId) {
-  switch (id) {
-    case "descobrir":
-      return <DiscoverPhoneScreen />;
-    case "matches":
-      return <MatchesPhoneScreen />;
-    case "conversas":
-      return <ConversationsPhoneScreen />;
-    case "comunidade":
-      return <CommunityPhoneScreen />;
-    case "perfil":
-      return <ProfilePhoneScreen />;
-  }
-}
+/** Interactive invisible hotzones mapped directly onto Flutter's real 5-tab pill nav bar */
+const FLUTTER_NAV_HOTZONES: { id: AppFeatureId; label: string }[] = [
+  { id: "dashboard", label: "Ver tela Início / Descobrir" },
+  { id: "matches", label: "Ver tela Matches" },
+  { id: "conversas", label: "Ver tela Conversas" },
+  { id: "comunidade", label: "Ver tela Comunidade" },
+  { id: "perfil", label: "Ver tela Perfil" },
+];
 
 export function AppShowcaseSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,8 +42,21 @@ export function AppShowcaseSection() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const activeFeature = APP_FEATURES[activeIndex];
+  const [showSecondaryChat, setShowSecondaryChat] = useState(false);
 
+  const activeFeature = APP_FEATURES[activeIndex];
+  const hasSecondary = Boolean(activeFeature.secondaryScreenImage);
+  const currentDesktopScreen =
+    hasSecondary && showSecondaryChat
+      ? activeFeature.secondaryScreenImage!
+      : activeFeature.screenImage;
+
+  const handleSelectIndex = useCallback((idx: number) => {
+    setActiveIndex(idx);
+    setShowSecondaryChat(false);
+  }, []);
+
+  // Crisp subtle scale + fade reveal when switching authentic captures
   useEffect(() => {
     const el = screenWrapRef.current;
     if (!el) return;
@@ -62,12 +65,11 @@ export function AppShowcaseSection() {
     const gsap = ensureGsapRegistered();
     const anim = gsap.fromTo(
       el,
-      { opacity: 0.25, y: 10, scale: 0.985 },
+      { opacity: 0.3, scale: 1.018 },
       {
         opacity: 1,
-        y: 0,
         scale: 1,
-        duration: 0.34,
+        duration: 0.36,
         ease: "power3.out",
         clearProps: "transform",
       }
@@ -75,7 +77,7 @@ export function AppShowcaseSection() {
     return () => {
       anim.kill();
     };
-  }, [activeIndex]);
+  }, [activeIndex, showSecondaryChat]);
 
   const updateCarouselDepth = useCallback(() => {
     const track = carouselRef.current;
@@ -200,10 +202,17 @@ export function AppShowcaseSection() {
     { scope: sectionRef }
   );
 
-  const selectById = useCallback((id: AppFeatureId) => {
-    const idx = APP_FEATURES.findIndex((f) => f.id === id);
-    if (idx !== -1) setActiveIndex(idx);
-  }, []);
+  const selectById = useCallback(
+    (id: AppFeatureId) => {
+      const idx = APP_FEATURES.findIndex((f) => f.id === id);
+      if (idx !== -1) handleSelectIndex(idx);
+    },
+    [handleSelectIndex]
+  );
+
+  const showNavHotzones =
+    activeFeature.id !== "descobrir" &&
+    !(activeFeature.id === "conversas" && showSecondaryChat);
 
   return (
     <section
@@ -221,9 +230,9 @@ export function AppShowcaseSection() {
             <span className="italic text-pine">respeitam o tempo.</span>
           </h2>
           <p className="type-body-editorial mt-3.5 text-balance text-muted">
-            Navegue pelas cinco áreas reais do aplicativo {ATRIO_BRAND.name}.
-            Interaja diretamente com as telas ilustrativas abaixo — todos os
-            perfis, mensagens e eventos exibidos são sintéticos.
+            Navegue pelas interfaces reais do aplicativo {ATRIO_BRAND.name}.
+            Todas as capturas abaixo vêm diretamente do aplicativo em
+            desenvolvimento, preenchidas exclusivamente com dados sintéticos.
           </p>
         </div>
 
@@ -235,7 +244,7 @@ export function AppShowcaseSection() {
           <div
             role="tablist"
             aria-label={`Funcionalidades reais do ${ATRIO_BRAND.name}`}
-            className="col-span-5 flex flex-col gap-2.5"
+            className="col-span-5 flex flex-col gap-2"
           >
             {APP_FEATURES.map((feat, idx) => {
               const Icon = FEATURE_ICONS[feat.id];
@@ -248,11 +257,11 @@ export function AppShowcaseSection() {
                   id={`atrio-tab-${feat.id}`}
                   aria-selected={isActive}
                   aria-controls={`atrio-panel-${feat.id}`}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => handleSelectIndex(idx)}
                   className={`group relative overflow-hidden rounded-[22px] border text-left transition-all duration-250 ${
                     isActive
-                      ? "border-divider bg-surface px-5 py-4.5 shadow-editorial"
-                      : "border-transparent bg-transparent px-5 py-3.5 hover:border-divider hover:bg-surface/70"
+                      ? "border-divider bg-surface px-5 py-4 shadow-editorial"
+                      : "border-transparent bg-transparent px-5 py-3 hover:border-divider hover:bg-surface/70"
                   }`}
                 >
                   <span
@@ -264,19 +273,19 @@ export function AppShowcaseSection() {
 
                   <div className="flex items-center gap-3.5">
                     <span
-                      className={`flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
                         isActive
                           ? "bg-pine text-white"
                           : "bg-muted-botanical text-muted group-hover:bg-pine-soft group-hover:text-pine-deep"
                       }`}
                     >
-                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
                         <span
-                          className={`font-editorial text-[21px] font-semibold leading-tight transition-colors ${
+                          className={`font-editorial text-[20px] font-semibold leading-tight transition-colors ${
                             isActive
                               ? "text-ink"
                               : "text-ink-soft group-hover:text-pine-deep"
@@ -292,15 +301,15 @@ export function AppShowcaseSection() {
                           0{idx + 1}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-[12px] font-medium text-muted">
+                      <p className="mt-0.5 text-[11.5px] font-medium text-muted">
                         {feat.eyebrow}
                       </p>
                     </div>
                   </div>
 
                   {isActive && (
-                    <div className="mt-3 border-t border-divider pt-3">
-                      <p className="text-[13.5px] leading-[1.6] text-muted">
+                    <div className="mt-2.5 border-t border-divider pt-2.5">
+                      <p className="text-[13px] leading-[1.58] text-muted">
                         {feat.summary}
                       </p>
                     </div>
@@ -317,22 +326,91 @@ export function AppShowcaseSection() {
             className="col-span-7"
           >
             <div className="relative overflow-hidden rounded-[30px] border border-divider bg-gradient-to-br from-ivory via-surface to-pine-soft/45 p-8 shadow-editorial xl:p-10">
-              {/* Soft liturgical gold halo behind smartphone */}
+              {/* Soft liturgical gold studio light behind smartphone */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/25"
+                className="pointer-events-none absolute left-[34%] top-1/2 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-75 blur-3xl"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(231,183,105,0.22) 0%, rgba(9,100,81,0.08) 52%, transparent 74%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-[34%] top-1/2 h-[390px] w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/25"
               />
 
               <div className="relative z-10 grid grid-cols-12 items-center gap-6">
-                <div className="col-span-7 flex justify-center">
-                  <AtrioPhoneFrame
-                    activeTab={activeFeature.id}
-                    onSelectTab={selectById}
-                  >
-                    <div ref={screenWrapRef} className="h-full w-full">
-                      {renderScreen(activeFeature.id)}
+                <div className="col-span-7 flex flex-col items-center justify-center">
+                  {/* Subtle 3D product poise that settles flat on hover */}
+                  <div className="transition-transform duration-500 ease-out [transform:perspective(1400px)_rotateY(-3.5deg)_rotateX(1.5deg)] hover:[transform:perspective(1400px)_rotateY(0deg)_rotateX(0deg)]">
+                    <RealisticPhoneMockup
+                      size="showcase"
+                      surface="light"
+                      bottomBarOverlay={
+                        showNavHotzones ? (
+                          <div className="absolute inset-x-[3%] bottom-[2.2%] z-20 grid h-[7.2%] grid-cols-5">
+                            {FLUTTER_NAV_HOTZONES.map((zone) => (
+                              <button
+                                key={zone.id}
+                                type="button"
+                                onClick={() => selectById(zone.id)}
+                                aria-label={zone.label}
+                                className="h-full w-full cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-pine"
+                              />
+                            ))}
+                          </div>
+                        ) : undefined
+                      }
+                    >
+                      <div
+                        ref={screenWrapRef}
+                        className="relative h-full w-full bg-[#FFFCF6]"
+                      >
+                        <Image
+                          key={currentDesktopScreen}
+                          src={currentDesktopScreen}
+                          alt={activeFeature.screenAlt}
+                          fill
+                          sizes="(min-width: 1280px) 340px, 310px"
+                          quality={95}
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    </RealisticPhoneMockup>
+                  </div>
+
+                  {/* Secondary view toggle (e.g., Conversas Lista <-> Chat aberto) */}
+                  {hasSecondary && (
+                    <div
+                      role="group"
+                      aria-label="Alternar visualização de conversa"
+                      className="mt-4 inline-flex items-center gap-1 rounded-full border border-divider bg-surface/95 p-1 shadow-sm"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setShowSecondaryChat(false)}
+                        className={`rounded-full px-3.5 py-1 text-[11.5px] font-bold transition-colors ${
+                          !showSecondaryChat
+                            ? "bg-pine text-white"
+                            : "text-muted hover:text-ink"
+                        }`}
+                      >
+                        {activeFeature.primaryScreenLabel}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowSecondaryChat(true)}
+                        className={`rounded-full px-3.5 py-1 text-[11.5px] font-bold transition-colors ${
+                          showSecondaryChat
+                            ? "bg-pine text-white"
+                            : "text-muted hover:text-ink"
+                        }`}
+                      >
+                        {activeFeature.secondaryScreenLabel}
+                      </button>
                     </div>
-                  </AtrioPhoneFrame>
+                  )}
                 </div>
 
                 <div className="col-span-5 flex flex-col justify-between space-y-5">
@@ -371,7 +449,7 @@ export function AppShowcaseSection() {
         </div>
       </div>
 
-      {/* MOBILE HORIZONTAL PEEK CAROUSEL (< lg) */}
+      {/* MOBILE HORIZONTAL PEEK CAROUSEL (< lg) — Authentic 3x Retina Captures */}
       <div className="mt-8 lg:hidden">
         <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto px-5 pb-2 sm:px-8">
           {APP_FEATURES.map((feat, idx) => {
@@ -426,9 +504,12 @@ export function AppShowcaseSection() {
                 </div>
 
                 <div className="flex justify-center py-1">
-                  <AtrioPhoneFrame activeTab={feat.id} compact>
-                    {renderScreen(feat.id)}
-                  </AtrioPhoneFrame>
+                  <RealisticPhoneMockup
+                    src={feat.screenImage}
+                    alt={feat.screenAlt}
+                    size="carousel"
+                    surface="light"
+                  />
                 </div>
 
                 <p className="mt-3.5 text-[13px] leading-[1.58] text-muted">
@@ -504,7 +585,7 @@ export function AppShowcaseSection() {
         </div>
 
         <p className="mt-3 px-6 text-center text-[11px] text-muted">
-          Telas ilustrativas com dados exclusivamente sintéticos.
+          Capturas reais do aplicativo em desenvolvimento com dados sintéticos.
         </p>
       </div>
     </section>
